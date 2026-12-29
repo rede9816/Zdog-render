@@ -1,4 +1,4 @@
-// Zdog printer struk thermal terurai — segmen tengah MaLiclips. Frame global 124..461 (t 4.13..15.40).
+// Zdog printer struk thermal terurai — segmen tengah MaLiclips. Frame global 116..389 (t 3.87..13.00), versi 15 detik.
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const W = 1080, H = 1920, FPS = 30;
@@ -90,25 +90,25 @@ const clamp01 = v => Math.max(0, Math.min(1, v));
 const ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 const easeOutBack = v => { v = clamp01(v); const c = 1.35; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
 const easeInOut = v => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
-const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.12) || SEGS[SEGS.length - 1];
-const ACTIVE = { 2: 'pemanas', 3: 'struk', 4: 'struk' };
+const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.08) || SEGS[SEGS.length - 1];
+const ACTIVE = { 2: 'pemanas', 3: 'chip', 4: 'struk' };
 const ORDER = ['struk', 'gulungan', 'pemanas', 'roller', 'chip', 'casing'];
-const T_IN = 124 / 30, T_OUT = 462 / 30, T_EXP = 4.72, T_RE = 14.48;
+const T_IN = 116 / 30, T_OUT = 390 / 30, T_EXP = 4.3, T_RE = 12.15;
 function partExplode(t, name) {
   const idx = ORDER.indexOf(name);
-  if (idx < 0) return ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
+  if (idx < 0) return ease((t - T_EXP) / 0.8) * (1 - ease((t - T_RE) / 0.65));
   const dOut = idx * 0.08, dIn = (ORDER.length - 1 - idx) * 0.05;
   if (t < T_EXP + dOut) return 0;
-  if (t < T_EXP + 0.95 + dOut) return easeOutBack((t - T_EXP - dOut) / 0.95);
+  if (t < T_EXP + 0.8 + dOut) return easeOutBack((t - T_EXP - dOut) / 0.8);
   if (t < T_RE + dIn) return 1;
-  if (t < T_RE + 0.72 + dIn) return 1 - easeInOut((t - T_RE - dIn) / 0.72);
+  if (t < T_RE + 0.65 + dIn) return 1 - easeInOut((t - T_RE - dIn) / 0.65);
   return 0;
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function drawFrame(t) {
   const seg = segAt(t), activeName = ACTIVE[seg.i];
-  const e = ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
-  const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.12 - t) / 0.4) : 0;
+  const e = ease((t - T_EXP) / 0.8) * (1 - ease((t - T_RE) / 0.65));
+  const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.08 - t) / 0.4) : 0;
   const zoomIn = 0.84 + 0.16 * ease((t - T_IN) / 0.5);
   const zoomOut = 1 - 0.15 * ease((t - (T_OUT - 0.3)) / 0.3);
   const scale = zoomIn * zoomOut;
@@ -133,7 +133,7 @@ function drawFrame(t) {
   // tulisan struk: menghitam di seg3, memudar di seg4
   receiptLines.forEach((l, i) => {
     let c = '#3a3a44';
-    if (seg.i === 3) c = (t - seg.start) * 2.2 > i ? '#14141c' : '#b9b9c2';
+    if (seg.i === 2) c = (t - seg.start - 1.2) * 2.2 > i ? '#14141c' : '#b9b9c2';
     if (seg.i >= 4) c = ['#c9c9cf', '#d8d8de', '#e2e2e8'][i % 3];
     l.color = c;
   });
@@ -186,7 +186,7 @@ function drawFrame(t) {
   // label pill
   const label = seg.label;
   const pop = easeOutBack((t - seg.start) / 0.38);
-  const fade = clamp01((t - seg.start) / 0.22) * clamp01((seg.end + 0.12 - t) / 0.22);
+  const fade = clamp01((t - seg.start) / 0.22) * clamp01((seg.end + 0.08 - t) / 0.22);
   g.save(); g.globalAlpha = Math.max(0, Math.min(1, fade));
   g.translate(W / 2, 238); g.scale(0.82 + 0.18 * pop, 0.82 + 0.18 * pop);
   g.font = '700 56px Poppins, sans-serif';
@@ -220,7 +220,7 @@ if (opt('--at') !== null) {
   console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
-  const from = parseInt(opt('--from') || '124'), to = parseInt(opt('--to') || '461');
+  const from = parseInt(opt('--from') || '116'), to = parseInt(opt('--to') || '389');
   const format = opt('--format') || 'jpg', quality = parseInt(opt('--quality') || '95', 10);
   const ext = format === 'png' ? '.png' : '.jpg';
   for (let f = from; f <= to; f++) {

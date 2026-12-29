@@ -1,45 +1,45 @@
 {
- "duration": 19.607,
+ "duration": 15.394,
  "segments": [
   {
    "i": 1,
-   "start": 0.18,
-   "end": 4.015,
-   "text": "Struk belanja disimpan sebulan, tulisannya hilang. Padahal itu bukti bayarmu.",
+   "start": 0.15,
+   "end": 3.781,
+   "text": "Struk belanja sebulan, tulisannya hilang. Padahal itu bukti bayarmu.",
    "label": "STRUK KOK PUDAR?",
-   "caption": "Struk disimpan sebulan,\ntulisannya hilang"
+   "caption": "Struk sebulan,\ntulisannya hilang"
   },
   {
    "i": 2,
-   "start": 4.135,
-   "end": 7.741,
-   "text": "Printer ini tidak pakai tinta. Kepalanya memanaskan kertas khusus.",
+   "start": 3.861,
+   "end": 7.789,
+   "text": "Printer ini tanpa tinta. Kepalanya memanaskan kertas khusus sampai menghitam.",
    "label": "KEPALA PEMANAS",
-   "caption": "Printer ini\ntidak pakai tinta"
+   "caption": "Printer tanpa tinta,\nkertas dipanaskan"
   },
   {
    "i": 3,
-   "start": 7.861,
-   "end": 11.404,
-   "text": "Panasnya bikin lapisan kimia di kertas berubah jadi hitam, membentuk tulisan.",
-   "label": "LAPISAN KIMIA",
-   "caption": "Lapisan kimia\nberubah jadi hitam"
+   "start": 7.869,
+   "end": 10.719,
+   "text": "Di dalam ada gulungan, roller, chip panasnya.",
+   "label": "ISI PRINTER",
+   "caption": "Gulungan, roller,\nchip panasnya"
   },
   {
    "i": 4,
-   "start": 11.524,
-   "end": 15.281,
-   "text": "Kena panas matahari atau gesekan dompet, lapisannya rusak. Tulisan pun pudar.",
+   "start": 10.799,
+   "end": 12.909,
+   "text": "Kena panas, gesekan dompet, pudar.",
    "label": "KENA PANAS, PUDAR",
-   "caption": "Kena panas, tulisan\npun pudar"
+   "caption": "Kena panas,\ngesekan dompet"
   },
   {
    "i": 5,
-   "start": 15.401,
-   "end": 19.187,
-   "text": "Struk penting? Foto dulu, jauhkan dari panas. Pernah hilang tulisanmu?",
+   "start": 12.989,
+   "end": 15.094,
+   "text": "Struk penting, foto dulu. Pernah hilang?",
    "label": "FOTO DULU!",
-   "caption": "Struk penting?\nFoto dulu"
+   "caption": "Struk penting,\nfoto dulu"
   }
  ]
 }

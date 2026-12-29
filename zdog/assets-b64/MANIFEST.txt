@@ -1,2 +1,3 @@
-audio-final.m4a zdog/assets/audio-final.m4a
-Poppins-Bold.ttf zdog/assets/Poppins-Bold.ttf
+audio-smartwatch.m4a zdog/assets/audio-final.m4a
+font-smartwatch.ttf zdog/assets/Poppins-Bold.ttf
+film25d.tar.gz build-assets/film25d.tar.gz

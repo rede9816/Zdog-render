@@ -1,61 +1,61 @@
 {
- "duration": 24.64,
+ "duration": 27.275,
  "segments": [
   {
    "i": 1,
    "start": 0.12,
-   "end": 3.48,
-   "text": "Robot ini kelihatan lucu banget, tapi isinya serius banget.",
-   "label": "ROBOT TERURAI",
-   "caption": "Robot ini kelihatan lucu banget,\ntapi isinya serius banget"
+   "end": 3.7,
+   "text": "Jam sekecil ini kok bisa tahu detak jantungmu? Serius, isinya padat banget.",
+   "label": "JAM SEKECIL INI?",
+   "caption": "Jam sekecil ini kok bisa\ntahu detak jantungmu?"
   },
   {
    "i": 2,
-   "start": 3.6,
-   "end": 7.141,
-   "text": "Di kepalanya ada chip otak kecil, pengatur semua gerakannya.",
-   "label": "CHIP OTAK",
-   "caption": "Di kepalanya ada chip otak kecil,\npengatur semua gerakannya"
+   "start": 3.84,
+   "end": 6.604,
+   "text": "Di paling atas ada layar sentuh, tipisnya nggak masuk akal.",
+   "label": "LAYAR SENTUH",
+   "caption": "Di paling atas ada\nlayar sentuh"
   },
   {
    "i": 3,
-   "start": 7.261,
-   "end": 11.005,
-   "text": "Badannya ada panel dan meter baterai, biar ketahuan sisa tenaganya.",
-   "label": "PANEL + METER BATERAI",
-   "caption": "Badannya ada panel dan\nmeter baterai"
+   "start": 6.744,
+   "end": 10.273,
+   "text": "Di bawahnya baterai mungil. Makanya smartwatch murah cepat minta dicas.",
+   "label": "BATERAI MUNGIL",
+   "caption": "Di bawahnya\nbaterai mungil"
   },
   {
    "i": 4,
-   "start": 11.125,
-   "end": 14.598,
-   "text": "Di dalamnya ada baterai inti dan kabel-kabel, sumber tenaganya.",
-   "label": "BATERAI INTI + KABEL",
-   "caption": "Di dalamnya ada baterai inti\ndan kabel-kabel"
+   "start": 10.413,
+   "end": 13.719,
+   "text": "Chip kecil ini otaknya. Ngitung langkah, tidur, sampai notifikasi.",
+   "label": "CHIP = OTAKNYA",
+   "caption": "Chip kecil ini\notaknya"
   },
   {
    "i": 5,
-   "start": 14.718,
-   "end": 17.987,
-   "text": "Tangannya bersendi lentur dan bisa mencapit, buat mengambil barang.",
-   "label": "TANGAN CAPIT",
-   "caption": "Tangannya bersendi lentur\ndan bisa mencapit"
+   "start": 13.859,
+   "end": 17.255,
+   "text": "Nah, lampu hijau di bawah ini yang ngintip aliran darah di pergelanganmu.",
+   "label": "SENSOR LAMPU HIJAU",
+   "caption": "Lampu hijau ini ngintip\naliran darahmu"
   },
   {
    "i": 6,
-   "start": 18.107,
-   "end": 21.105,
-   "text": "Kakinya pakai roda besar, jadi jalannya halus dan cepat.",
-   "label": "KAKI RODA",
-   "caption": "Kakinya pakai roda besar,\njalannya halus dan cepat"
+   "start": 17.395,
+   "end": 21.424,
+   "text": "Ada juga motor getar sekecil biji. Itu yang bikin jamnya bergetar pas ada pesan.",
+   "label": "MOTOR GETAR",
+   "caption": "Motor getar\nsekecil biji"
   },
   {
    "i": 7,
-   "start": 21.225,
-   "end": 24.63,
-   "text": "Disatukan lagi... mata menyala, halo, aku siap membantu!",
-   "label": "SIAP MEMBANTU!",
-   "caption": "Mata menyala, halo,\naku siap membantu!"
+   "start": 21.564,
+   "end": 26.875,
+   "text": "Jadi bukan sulap. Cuma sensor, baterai, dan chip yang dijejalkan rapi. Besok kita bongkar apa lagi?",
+   "label": "BUKAN SULAP!",
+   "caption": "Besok kita\nbongkar apa lagi?"
   }
  ]
 }

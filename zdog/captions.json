@@ -1,0 +1,61 @@
+{
+ "duration": 24.64,
+ "segments": [
+  {
+   "i": 1,
+   "start": 0.25,
+   "end": 2.889,
+   "text": "HP kamu isinya cuma segini? Serius, lihat ini.",
+   "label": "HP KAMU",
+   "caption": "HP kamu isinya\ncuma segini?"
+  },
+  {
+   "i": 2,
+   "start": 3.189,
+   "end": 6.458,
+   "text": "Di paling depan ada layar, bagian yang tiap hari kamu sentuh.",
+   "label": "LAYAR",
+   "caption": "Di paling depan\nada layar"
+  },
+  {
+   "i": 3,
+   "start": 6.758,
+   "end": 9.587,
+   "text": "Di belakangnya baterai, ini yang paling makan tempat.",
+   "label": "BATERAI",
+   "caption": "Di belakangnya\nbaterai"
+  },
+  {
+   "i": 4,
+   "start": 9.887,
+   "end": 12.445,
+   "text": "Terus papan kecil berisi chip, otaknya HP kamu.",
+   "label": "CHIP / OTAK HP",
+   "caption": "Papan kecil\nberisi chip"
+  },
+  {
+   "i": 5,
+   "start": 12.745,
+   "end": 16.116,
+   "text": "Kamera juga punya modul sendiri, makanya tonjolannya makin besar.",
+   "label": "MODUL KAMERA",
+   "caption": "Kamera punya\nmodul sendiri"
+  },
+  {
+   "i": 6,
+   "start": 16.416,
+   "end": 19.143,
+   "text": "Terakhir casing, yang menjaga semuanya tetap utuh.",
+   "label": "CASING",
+   "caption": "Terakhir:\ncasing"
+  },
+  {
+   "i": 7,
+   "start": 19.443,
+   "end": 23.288,
+   "text": "Jadi HP mahal itu bukan cuma casing keren. Isinya yang bikin beda.",
+   "label": "ISINYA YANG BIKIN BEDA",
+   "caption": "Bukan cuma casing keren.\nIsinya yang bikin beda."
+  }
+ ]
+}

@@ -3,59 +3,59 @@
  "segments": [
   {
    "i": 1,
-   "start": 0.25,
-   "end": 2.889,
-   "text": "HP kamu isinya cuma segini? Serius, lihat ini.",
-   "label": "HP KAMU",
-   "caption": "HP kamu isinya\ncuma segini?"
+   "start": 0.12,
+   "end": 3.119,
+   "text": "Roket ini kelihatan simpel, tapi isinya rumit banget.",
+   "label": "ROKET TERURAI",
+   "caption": "Roket ini kelihatan simpel,\ntapi isinya rumit banget"
   },
   {
    "i": 2,
-   "start": 3.189,
-   "end": 6.458,
-   "text": "Di paling depan ada layar, bagian yang tiap hari kamu sentuh.",
-   "label": "LAYAR",
-   "caption": "Di paling depan\nada layar"
+   "start": 3.279,
+   "end": 6.752,
+   "text": "Di ujung ada hidung kerucut dan jendela kru, biar tetap aman.",
+   "label": "HIDUNG + JENDELA KRU",
+   "caption": "Di ujung ada hidung kerucut\ndan jendela kru"
   },
   {
    "i": 3,
-   "start": 6.758,
-   "end": 9.587,
-   "text": "Di belakangnya baterai, ini yang paling makan tempat.",
-   "label": "BATERAI",
-   "caption": "Di belakangnya\nbaterai"
+   "start": 6.912,
+   "end": 10.893,
+   "text": "Badannya penuh panel, rivet, dan tulisan, bukan sekadar tabung polos.",
+   "label": "PANEL + RIVET",
+   "caption": "Badannya penuh panel,\nrivet, dan tulisan"
   },
   {
    "i": 4,
-   "start": 9.887,
-   "end": 12.445,
-   "text": "Terus papan kecil berisi chip, otaknya HP kamu.",
-   "label": "CHIP / OTAK HP",
-   "caption": "Papan kecil\nberisi chip"
+   "start": 11.053,
+   "end": 13.984,
+   "text": "Di tengah ada tangki bahan bakar, ini yang paling berat.",
+   "label": "TANGKI BAHAN BAKAR",
+   "caption": "Di tengah ada\ntangki bahan bakar"
   },
   {
    "i": 5,
-   "start": 12.745,
-   "end": 16.116,
-   "text": "Kamera juga punya modul sendiri, makanya tonjolannya makin besar.",
-   "label": "MODUL KAMERA",
-   "caption": "Kamera punya\nmodul sendiri"
+   "start": 14.144,
+   "end": 17.515,
+   "text": "Sirip menjaga arah, nozzle di bawah mengatur dorongan mesinnya.",
+   "label": "SIRIP + NOZZLE",
+   "caption": "Sirip menjaga arah,\nnozzle mengatur dorongan"
   },
   {
    "i": 6,
-   "start": 16.416,
-   "end": 19.143,
-   "text": "Terakhir casing, yang menjaga semuanya tetap utuh.",
-   "label": "CASING",
-   "caption": "Terakhir:\ncasing"
+   "start": 17.675,
+   "end": 21.487,
+   "text": "Pipa-pipanya menyalurkan bahan bakar, kecil tapi tidak boleh bocor.",
+   "label": "PIPA BAHAN BAKAR",
+   "caption": "Pipa-pipanya menyalurkan\nbahan bakar"
   },
   {
    "i": 7,
-   "start": 19.443,
-   "end": 23.288,
-   "text": "Jadi HP mahal itu bukan cuma casing keren. Isinya yang bikin beda.",
-   "label": "ISINYA YANG BIKIN BEDA",
-   "caption": "Bukan cuma casing keren.\nIsinya yang bikin beda."
+   "start": 21.647,
+   "end": 24.544,
+   "text": "Disatukan lagi... tiga, dua, satu, meluncur!",
+   "label": "MELUNCUR!",
+   "caption": "Tiga, dua, satu...\nmeluncur!"
   }
  ]
 }

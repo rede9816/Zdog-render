@@ -1,33 +1,69 @@
 name: Render Zdog
 
+# Generik: semua parameter episode (output, durasi, segmen, chunk) dibaca
+# dari zdog/render.json. Episode berikutnya cukup push bundle zdog/**,
+# tanpa mengubah file workflow ini lagi.
+# Trigger sengaja HANYA zdog/** (+ manual): commit perubahan workflow
+# tidak memicu render.
 on:
   workflow_dispatch:
   push:
     paths:
       - 'zdog/**'
-      - '.github/workflows/render-zdog.yml'
 
 permissions:
   contents: write
 
+# Push baru membatalkan run lama yang belum selesai supaya tidak antre
+# sia-sia. Publish Release hanya beberapa detik di akhir job encode;
+# run pengganti menerbitkan tag zdog-<run> miliknya sendiri.
+concurrency:
+  group: render-zdog-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  render:
+  setup:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rencanakan chunk paralel (berbobot dari render.json)
+        id: plan
+        run: python3 zdog/plan-chunks.py >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup.outputs.matrix) }}
+    name: render chunk ${{ matrix.index }} (frame ${{ matrix.from }}-${{ matrix.to }})
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+          cache-dependency-path: zdog/package-lock.json
 
-      - name: Install ffmpeg + canvas dep
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          cd zdog && npm install --no-audit --no-fund
-          ffmpeg -version | head -1
-          node --version
+      # Chrome headless di-cache; hanya chunk yang menyentuh segmen 2.5D
+      # yang me-restore/menyimpan cache ini (chunk Zdog murni tidak
+      # mengunduh Chrome sama sekali).
+      - name: Cache chrome-headless-shell
+        if: matrix.needsChrome
+        uses: actions/cache@v4
+        with:
+          path: build/.browsers
+          key: chrome-headless-shell-${{ runner.os }}-stable-v1
+          restore-keys: |
+            chrome-headless-shell-${{ runner.os }}-
+
+      - name: Install dependensi (npm ci dari cache)
+        run: npm ci --prefix zdog --no-audit --no-fund
 
       - name: Decode base64 assets (audio + font + film 2.5D)
         run: |
@@ -37,41 +73,113 @@ jobs:
             echo "$name -> $dest ($(stat -c%s "$dest") bytes)"
           done < zdog/assets-b64/MANIFEST.txt
 
-      - name: Render frames (1080x1920, 30fps)
-        run: node zdog/render.js --frames build/frames
+      - name: Render frame chunk ${{ matrix.index }} (${{ matrix.from }}-${{ matrix.to }})
+        run: node zdog/render.js --frames build/frames --from ${{ matrix.from }} --to ${{ matrix.to }}
 
-      - name: Encode MP4 (yuv420p + audio)
-        run: |
-          ffmpeg -v error -y -framerate 30 -i build/frames/frame%04d.png \
-            -i zdog/assets/audio-final.m4a \
-            -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" \
-            -c:v libx264 -r 30 -crf 18 -preset medium \
-            -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-            -c:a aac -b:a 160k -t 27.275 kombinasi-25d-zdog-smartwatch.mp4
-          ls -lh kombinasi-25d-zdog-smartwatch.mp4
+      - name: Upload frame chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.index }}
+          path: build/frames/frame*.jpg
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
 
-      - name: Verify output (1080x1920, 30fps, yuv420p, durasi)
+  encode:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baca konfigurasi episode (render.json)
         run: |
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,duration -show_entries format=duration,size -of default=noprint_wrappers=1 kombinasi-25d-zdog-smartwatch.mp4
           python3 - <<'PY'
-          import json, subprocess, sys
+          import json, os
+          cfg = json.load(open('zdog/render.json'))
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f"OUTPUT={cfg['output']}\n")
+              f.write(f"DURATION={cfg['duration']}\n")
+              f.write(f"FPS={cfg.get('fps', 30)}\n")
+              f.write(f"TOTAL_FRAMES={cfg['totalFrames']}\n")
+              f.write(f"AUDIO={cfg['audio']}\n")
+              f.write(f"RELEASE_TITLE={cfg['releaseTitle']}\n")
+              f.write("RELEASE_NOTES<<EOF_NOTES\n")
+              f.write(cfg['releaseNotes'] + "\nEOF_NOTES\n")
+          print(cfg['output'], cfg['duration'], cfg['totalFrames'])
+          PY
+
+      - name: Decode base64 assets (audio)
+        run: |
+          while read -r name dest; do
+            mkdir -p "$(dirname "$dest")"
+            cat zdog/assets-b64/"$name".part*.b64 | base64 -d > "$dest"
+          done < zdog/assets-b64/MANIFEST.txt
+
+      - name: Unduh semua frame chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: build/frames
+
+      - name: Verifikasi kelengkapan frame
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          total = int(os.environ['TOTAL_FRAMES'])
+          missing = [i for i in range(total)
+                     if not pathlib.Path(f'build/frames/frame{i:04d}.jpg').exists()]
+          print(f'frame ada {total - len(missing)}/{total}')
+          if missing:
+              raise SystemExit(f'frame hilang: {missing[:20]}')
+          PY
+
+      # ffmpeg biasanya sudah ada di image runner; apt hanya bila tidak ada.
+      - name: Pastikan ffmpeg ada
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg sudah ada: $(command -v ffmpeg)"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Encode MP4 (yuv420p + audio, veryfast crf 18)
+        run: |
+          ffmpeg -v error -y -framerate "$FPS" -i build/frames/frame%04d.jpg \
+            -i "$AUDIO" \
+            -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" \
+            -c:v libx264 -r "$FPS" -crf 18 -preset veryfast \
+            -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+            -c:a aac -b:a 160k -t "$DURATION" -movflags +faststart "$OUTPUT"
+          ls -lh "$OUTPUT"
+
+      - name: Verifikasi output (1080x1920, fps, yuv420p, durasi)
+        run: |
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,duration -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUTPUT"
+          python3 - <<'PY'
+          import json, os, subprocess
           probe = json.loads(subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_streams', '-show_format',
-              '-of', 'json', 'kombinasi-25d-zdog-smartwatch.mp4']))
+              '-of', 'json', os.environ['OUTPUT']]))
           v = next(s for s in probe['streams'] if s['codec_type'] == 'video')
           a = next(s for s in probe['streams'] if s['codec_type'] == 'audio')
           dur = float(probe['format']['duration'])
+          want_dur = float(os.environ['DURATION'])
+          want_fps = f"{os.environ['FPS']}/1"
           checks = {
               'width=1080': v['width'] == 1080,
               'height=1920': v['height'] == 1920,
-              'fps=30': v['r_frame_rate'] == '30/1',
+              f'fps={want_fps}': v['r_frame_rate'] == want_fps,
               'pix_fmt=yuv420p': v['pix_fmt'] == 'yuv420p',
               'audio=aac': a['codec_name'] == 'aac',
-              'duration~27.3': abs(dur - 27.275) < 0.35,
+              f'duration~{want_dur}': abs(dur - want_dur) < 0.35,
           }
           print(checks, 'duration=', dur)
           if not all(checks.values()):
-              sys.exit('VERIFIKASI GAGAL')
+              raise SystemExit('VERIFIKASI GAGAL')
           print('VERIFIKASI OK')
           PY
 
@@ -80,6 +188,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "zdog-${{ github.run_number }}" \
-            kombinasi-25d-zdog-smartwatch.mp4 \
-            --title "Kombinasi 2.5D + Zdog smartwatch #${{ github.run_number }}" \
-            --notes "Preview kombinasi format: KAMU 2.5D pembuka/penutup + Zdog smartwatch terurai di tengah. Jam sekecil ini kok bisa tahu detak jantungmu? 1080x1920, 30fps, yuv420p, 27,3 detik. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT."
+            "$OUTPUT" \
+            --title "$RELEASE_TITLE #${{ github.run_number }}" \
+            --notes "$RELEASE_NOTES"

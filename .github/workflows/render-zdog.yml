@@ -1,0 +1,82 @@
+name: Render Zdog
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'zdog/**'
+      - '.github/workflows/render-zdog.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ffmpeg + canvas dep
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          cd zdog && npm install --no-audit --no-fund
+          ffmpeg -version | head -1
+          node --version
+
+      - name: Decode base64 assets (audio + font)
+        run: |
+          while read -r name dest; do
+            mkdir -p "$(dirname "$dest")"
+            cat zdog/assets-b64/"$name".part*.b64 | base64 -d > "$dest"
+            echo "$name -> $dest ($(stat -c%s "$dest") bytes)"
+          done < zdog/assets-b64/MANIFEST.txt
+
+      - name: Render frames (1080x1920, 30fps)
+        run: node zdog/render.js --frames build/frames
+
+      - name: Encode MP4 (yuv420p + audio)
+        run: |
+          ffmpeg -v error -y -framerate 30 -i build/frames/frame%04d.png \
+            -i zdog/assets/audio-final.m4a \
+            -c:v libx264 -pix_fmt yuv420p -r 30 -crf 18 -preset medium \
+            -c:a aac -b:a 160k -shortest zdog-hp-terurai.mp4
+          ls -lh zdog-hp-terurai.mp4
+
+      - name: Verify output (1080x1920, 30fps, yuv420p, durasi)
+        run: |
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,duration -show_entries format=duration,size -of default=noprint_wrappers=1 zdog-hp-terurai.mp4
+          python3 - <<'PY'
+          import json, subprocess, sys
+          probe = json.loads(subprocess.check_output([
+              'ffprobe', '-v', 'error', '-show_streams', '-show_format',
+              '-of', 'json', 'zdog-hp-terurai.mp4']))
+          v = next(s for s in probe['streams'] if s['codec_type'] == 'video')
+          a = next(s for s in probe['streams'] if s['codec_type'] == 'audio')
+          dur = float(probe['format']['duration'])
+          checks = {
+              'width=1080': v['width'] == 1080,
+              'height=1920': v['height'] == 1920,
+              'fps=30': v['r_frame_rate'] == '30/1',
+              'pix_fmt=yuv420p': v['pix_fmt'] == 'yuv420p',
+              'audio=aac': a['codec_name'] == 'aac',
+              'duration~24.6': abs(dur - 24.64) < 0.35,
+          }
+          print(checks, 'duration=', dur)
+          if not all(checks.values()):
+              sys.exit('VERIFIKASI GAGAL')
+          print('VERIFIKASI OK')
+          PY
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "zdog-${{ github.run_number }}" \
+            zdog-hp-terurai.mp4 \
+            --title "Zdog HP terurai #${{ github.run_number }}" \
+            --notes "Video contoh Zdog pseudo-3D: HP kamu isinya cuma segini? 1080x1920, 30fps, yuv420p, 24,6 detik. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT."

@@ -209,6 +209,9 @@ function drawFrame(t) {
   g.fillStyle = '#ffd166'; g.beginPath(); g.arc(0, -6, 11, 0, TAU); g.fill();
   g.strokeStyle = '#14142a'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(60, 60); g.quadraticCurveTo(120, 96, 96, 150); g.stroke();
   g.restore();
+  // objek Zdog smartwatch (wajib: render graph + tempel canvas illo)
+  illo.updateRenderGraph();
+  g.drawImage(illoCanvas, 0, 0);
   // label pill
   const label = seg.label;
   const pop = easeOutBack((t - seg.start) / 0.38);

@@ -1,61 +1,61 @@
 {
- "duration": 28.119,
+ "duration": 27.13,
  "segments": [
   {
    "i": 1,
    "start": 1.02,
-   "end": 4.531,
-   "text": "Mouse tanpa kabel kok geraknya bisa secepat ini? Nggak kerasa delay sama sekali.",
-   "label": "TANPA KABEL?",
-   "caption": "Mouse tanpa kabel kok\nsecepat ini?"
+   "end": 4.668,
+   "text": "Beli sekilo di pasar, pulang kok kurang? Timbangannya yang salah, atau...",
+   "label": "SEKILO KOK KURANG?",
+   "caption": "Beli sekilo, pulang\nkok kurang?"
   },
   {
    "i": 2,
-   "start": 4.671,
-   "end": 8.385,
-   "text": "Rahasianya di bawah sini: sensor optik yang motret meja ribuan kali per detik.",
-   "label": "SENSOR OPTIK",
-   "caption": "Motret meja ribuan\nkali per detik"
+   "start": 4.808,
+   "end": 8.487,
+   "text": "Di dalamnya ada sensor load cell. Kena beban, dia melengkung super kecil.",
+   "label": "SENSOR LOAD CELL",
+   "caption": "Sensor load cell\nmelengkung super kecil"
   },
   {
    "i": 3,
-   "start": 8.525,
-   "end": 11.874,
-   "text": "Dari foto-foto itu, chip di dalamnya ngitung mouse kamu geser ke mana.",
-   "label": "CHIP PENGHITUNG",
-   "caption": "Chip-nya ngitung\ngeseran mouse-mu"
+   "start": 8.627,
+   "end": 10.972,
+   "text": "Lengkungan itu diubah chip jadi angka kilo di layar.",
+   "label": "CHIP + LAYAR",
+   "caption": "Diubah chip jadi\nangka kilo di layar"
   },
   {
    "i": 4,
-   "start": 12.014,
-   "end": 14.99,
-   "text": "Hasilnya dikirim lewat sinyal wireless ke dongle kecil di laptopmu.",
-   "label": "SINYAL KE DONGLE",
-   "caption": "Dikirim ke dongle\nkecil di laptopmu"
+   "start": 11.112,
+   "end": 14.895,
+   "text": "Tapi kalibrasinya bisa digeser. Sekilo di layar, aslinya sembilan ons.",
+   "label": "KALIBRASI DIGESER",
+   "caption": "Sekilo di layar,\naslinya sembilan ons"
   },
   {
    "i": 5,
-   "start": 15.13,
-   "end": 18.296,
-   "text": "Kliknya juga bukan tombol biasa. Ada switch kecil yang bunyinya khas itu.",
-   "label": "SWITCH KLIK",
-   "caption": "Kliknya pakai\nswitch kecil"
+   "start": 15.035,
+   "end": 18.652,
+   "text": "Selisih seratus gram sepele? Sehari seratus pembeli, hilang sepuluh kilo.",
+   "label": "HILANG 10 KILO",
+   "caption": "Seratus pembeli,\nhilang sepuluh kilo"
   },
   {
    "i": 6,
-   "start": 18.436,
-   "end": 21.737,
-   "text": "Scroll wheel-nya punya sensor sendiri, makanya putarannya kebaca halus.",
-   "label": "SCROLL WHEEL",
-   "caption": "Scroll wheel punya\nsensor sendiri"
+   "start": 18.792,
+   "end": 22.885,
+   "text": "Makanya timbangan dagang wajib ditera dan disegel. Segel rusak? Curiga.",
+   "label": "WAJIB DITERA + SEGEL",
+   "caption": "Segelnya rusak?\nPatut curiga"
   },
   {
    "i": 7,
-   "start": 21.877,
-   "end": 27.719,
-   "text": "Baterainya mungil, tapi awet berminggu-minggu. Bukan sulap, cuma sensor cepat plus sinyal ngebut. Mouse kamu pakai dongle atau Bluetooth?",
-   "label": "DONGLE / BLUETOOTH?",
-   "caption": "Mouse kamu pakai\ndongle atau Bluetooth?"
+   "start": 23.025,
+   "end": 26.73,
+   "text": "Triknya, bawa gula kemasan sekilo buat pembanding. Kamu pernah ditimbang kurang?",
+   "label": "PERNAH DITIMBANG KURANG?",
+   "caption": "Kamu pernah\nditimbang kurang?"
   }
  ]
 }

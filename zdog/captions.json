@@ -1,58 +1,58 @@
 {
- "duration": 27.219,
+ "duration": 28.119,
  "segments": [
   {
    "i": 1,
-   "start": 0.12,
-   "end": 3.631,
+   "start": 1.02,
+   "end": 4.531,
    "text": "Mouse tanpa kabel kok geraknya bisa secepat ini? Nggak kerasa delay sama sekali.",
    "label": "TANPA KABEL?",
    "caption": "Mouse tanpa kabel kok\nsecepat ini?"
   },
   {
    "i": 2,
-   "start": 3.771,
-   "end": 7.485,
+   "start": 4.671,
+   "end": 8.385,
    "text": "Rahasianya di bawah sini: sensor optik yang motret meja ribuan kali per detik.",
    "label": "SENSOR OPTIK",
    "caption": "Motret meja ribuan\nkali per detik"
   },
   {
    "i": 3,
-   "start": 7.625,
-   "end": 10.974,
+   "start": 8.525,
+   "end": 11.874,
    "text": "Dari foto-foto itu, chip di dalamnya ngitung mouse kamu geser ke mana.",
    "label": "CHIP PENGHITUNG",
    "caption": "Chip-nya ngitung\ngeseran mouse-mu"
   },
   {
    "i": 4,
-   "start": 11.114,
-   "end": 14.09,
+   "start": 12.014,
+   "end": 14.99,
    "text": "Hasilnya dikirim lewat sinyal wireless ke dongle kecil di laptopmu.",
    "label": "SINYAL KE DONGLE",
    "caption": "Dikirim ke dongle\nkecil di laptopmu"
   },
   {
    "i": 5,
-   "start": 14.23,
-   "end": 17.396,
+   "start": 15.13,
+   "end": 18.296,
    "text": "Kliknya juga bukan tombol biasa. Ada switch kecil yang bunyinya khas itu.",
    "label": "SWITCH KLIK",
    "caption": "Kliknya pakai\nswitch kecil"
   },
   {
    "i": 6,
-   "start": 17.536,
-   "end": 20.837,
+   "start": 18.436,
+   "end": 21.737,
    "text": "Scroll wheel-nya punya sensor sendiri, makanya putarannya kebaca halus.",
    "label": "SCROLL WHEEL",
    "caption": "Scroll wheel punya\nsensor sendiri"
   },
   {
    "i": 7,
-   "start": 20.977,
-   "end": 26.819,
+   "start": 21.877,
+   "end": 27.719,
    "text": "Baterainya mungil, tapi awet berminggu-minggu. Bukan sulap, cuma sensor cepat plus sinyal ngebut. Mouse kamu pakai dongle atau Bluetooth?",
    "label": "DONGLE / BLUETOOTH?",
    "caption": "Mouse kamu pakai\ndongle atau Bluetooth?"

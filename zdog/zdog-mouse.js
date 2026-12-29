@@ -1,4 +1,4 @@
-// Zdog mouse wireless terurai — segmen tengah kombinasi 2.5D+Zdog. Frame global 113..628 (t 3.767..20.933).
+// Zdog mouse wireless terurai — segmen tengah kombinasi 2.5D+Zdog. Frame global 140..655 (t 4.667..21.833).
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const W = 1080, H = 1920, FPS = 30;
@@ -127,21 +127,21 @@ const easeInOut = v => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Ma
 const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.14) || SEGS[SEGS.length - 1];
 const ACTIVE = { 2: 'sensor', 3: 'chip', 4: 'chip', 5: 'switch', 6: 'scroll' };
 const ORDER = ['casing', 'scroll', 'switch', 'chip', 'baterai', 'sensor'];
-const T_IN = 3.767, T_OUT = 20.977;
+const T_IN = 4.667, T_OUT = 21.877;
 function partExplode(t, name) {
-  const idx = ORDER.indexOf(name); if (idx < 0) return ease((t - 4.3) / 1.1) * (1 - ease((t - 20.15) / 0.75));
+  const idx = ORDER.indexOf(name); if (idx < 0) return ease((t - 5.2) / 1.1) * (1 - ease((t - 21.05) / 0.75));
   const dOut = idx * 0.09, dIn = (ORDER.length - 1 - idx) * 0.06;
-  if (t < 4.3 + dOut) return 0;
-  if (t < 5.4 + dOut) return easeOutBack((t - 4.3 - dOut) / 1.1);
-  if (t < 20.15 + dIn) return 1;
-  if (t < 20.9 + dIn) return 1 - easeInOut((t - 20.15 - dIn) / 0.75);
+  if (t < 5.2 + dOut) return 0;
+  if (t < 6.3 + dOut) return easeOutBack((t - 5.2 - dOut) / 1.1);
+  if (t < 21.05 + dIn) return 1;
+  if (t < 21.8 + dIn) return 1 - easeInOut((t - 21.05 - dIn) / 0.75);
   return 0;
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function drawFrame(t) {
   const seg = segAt(t);
   const activeName = ACTIVE[seg.i];
-  const e = ease((t - 4.3) / 1.1) * (1 - ease((t - 20.15) / 0.75));
+  const e = ease((t - 5.2) / 1.1) * (1 - ease((t - 21.05) / 0.75));
   const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.14 - t) / 0.4) : 0;
   const zoomIn = 0.82 + 0.18 * ease((t - T_IN) / 0.55);
   const zoomOut = 1 - 0.16 * ease((t - (T_OUT - 0.31)) / 0.31);
@@ -255,7 +255,7 @@ if (opt('--at') !== null) {
   console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
-  const from = parseInt(opt('--from') || '113'), to = parseInt(opt('--to') || '628');
+  const from = parseInt(opt('--from') || '140'), to = parseInt(opt('--to') || '655');
   const format = opt('--format') || 'jpg';
   const quality = parseInt(opt('--quality') || '95', 10);
   const ext = format === 'png' ? '.png' : '.jpg';

@@ -1,4 +1,4 @@
-// Zdog detailed exploded-rocket vertical video renderer (headless, deterministic).
+// Zdog exploded-rocket vertical video renderer — middle-detail revision (launch tower + spotlights kept, other clutter reduced).
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -62,21 +62,8 @@ let beacon, beaconHalo;
   line(a, [{ x: 0, y: 4 }, { x: 0, y: -96 }], 4, '#c22f3d', 58);
   line(a, [{ x: -38, y: -34 }, { x: 38, y: -34 }], 4, '#c22f3d', 40);
   line(a, [{ x: -24, y: -62 }, { x: 24, y: -62 }], 4, '#c22f3d', 34);
-  for (let i = -4; i <= 4; i++) {
-    dot(a, i * 15, -16, 62 - Math.abs(i) * 6, 4.5, '#ffd9dd');
-    dot(a, i * 11, -44, 46 - Math.abs(i) * 5, 4, '#ffd9dd');
-  }
-  vcyl(a, 150, 20, '#f4f6f8', { translate: { y: -2 } });
-  vcyl(a, 152, 10, '#ffd166', { translate: { y: 12 } });
-  // hazard stripes on the gold band
-  for (let i = -4; i <= 4; i++)
-    rrect(a, 9, 13, 2, '#22364a', { translate: { x: i * 16, y: 12, z: 72 - Math.abs(i) * 7 }, rotate: { z: 0.6 } });
+  for (let i = -3; i <= 3; i++) dot(a, i * 18, -16, 62 - Math.abs(i) * 7, 4.5, '#ffd9dd');
   for (let i = -3; i <= 3; i++) dot(a, i * 19, -2, 72 - Math.abs(i) * 7, 7, '#8d99ae');
-  for (let i = -5; i <= 5; i++) dot(a, i * 13, 8, 70 - Math.abs(i) * 5, 4, '#5b7186');
-  // vents + stencil bars
-  for (let i = 0; i < 3; i++) line(a, [{ x: -30, y: -24 + i * 7 }, { x: -12, y: -24 + i * 7 }], 4, '#7a1420', 52);
-  rrect(a, 30, 8, 3, '#ffffff', { translate: { x: 26, y: -26, z: 50 } });
-  rrect(a, 20, 8, 3, '#ffffff', { translate: { x: 21, y: -14, z: 54 } });
   // antenna with crossbar + blinking beacon
   line(a, [{ x: 0, y: -104 }, { x: 0, y: -142 }], 6, '#cbd5e1');
   line(a, [{ x: -16, y: -128 }, { x: 16, y: -128 }], 5, '#cbd5e1');
@@ -101,28 +88,9 @@ let beacon, beaconHalo;
   rrect(a, 20, 12, 5, '#ffd166', { translate: { x: 2, y: 6, z: 88 } });
   dot(a, -15, -26, 94, 13, '#eaf6ff');
   dot(a, 16, -2, 94, 7, '#bfe6ff');
-  // hinges + handle + rescue arrow
-  rrect(a, 10, 18, 4, '#5b7186', { translate: { x: -46, y: -24, z: 66 } });
-  rrect(a, 10, 18, 4, '#5b7186', { translate: { x: -46, y: 10, z: 66 } });
-  line(a, [{ x: 48, y: -16 }, { x: 56, y: -16 }, { x: 56, y: 2 }, { x: 48, y: 2 }], 6, '#5b7186', 66);
-  line(a, [{ x: -58, y: 44 }, { x: -38, y: 44 }], 7, '#e63946', 64);
-  line(a, [{ x: -44, y: 36 }, { x: -36, y: 44 }, { x: -44, y: 52 }], 7, '#e63946', 64);
-  // side portholes
-  for (const sx of [-1, 1]) {
-    new Zdog.Ellipse({ addTo: a, diameter: 24, stroke: 7, fill: true, color: '#22364a', translate: { x: sx * 62, y: -30, z: 52 } });
-    dot(a, sx * 62, -30, 58, 13, '#57b6ff');
-    dot(a, sx * 58, -35, 62, 5, '#eaf6ff');
-  }
-  for (let i = 0; i < 8; i++) {
-    const ang = i / 8 * TAU;
+  for (let i = 0; i < 4; i++) {
+    const ang = i / 4 * TAU + TAU / 8;
     dot(a, Math.cos(ang) * 43, -8 + Math.sin(ang) * 43, 76, 6.5, '#ffd166');
-  }
-  line(a, [{ x: -58, y: 34 }, { x: -58, y: -34 }], 5, '#b8c4d4', 62);
-  line(a, [{ x: 58, y: 34 }, { x: 58, y: -34 }], 5, '#b8c4d4', 62);
-  for (let i = -3; i <= 3; i++) {
-    if (Math.abs(i) < 2) continue;
-    dot(a, i * 20, -38, 68 - Math.abs(i) * 8, 6, '#8d99ae');
-    dot(a, i * 20, 38, 68 - Math.abs(i) * 8, 6, '#8d99ae');
   }
 }
 // BODY panels/rivets/flag
@@ -139,11 +107,6 @@ let beacon, beaconHalo;
   rrect(a, 56, 19, 6, '#e63946', { translate: { x: -34, y: -27.5, z: 79 } });
   for (let i = 0; i < 3; i++) rrect(a, 44 - i * 8, 9, 4, '#22364a', { translate: { x: 32, y: -30 + i * 17, z: 76 } });
   for (let i = 0; i < 4; i++) line(a, [{ x: 14, y: 12 + i * 11 }, { x: 52, y: 12 + i * 11 }], 6, '#5b7186', 74);
-  // denser rivet rows + panel outlines
-  for (let i = -5; i <= 5; i++) for (const y of [-56, -26, 12, 56])
-    dot(a, i * 13, y, 74 - Math.abs(i) * 5, 3.6, '#a7b6c8');
-  for (const [x, y, w, h] of [[-38, 24, 52, 40], [34, -44, 46, 24], [-40, -48, 44, 20]])
-    new Zdog.RoundedRect({ addTo: a, width: w, height: h, cornerRadius: 7, stroke: 4, fill: false, color: '#b8c4d4', translate: { x, y, z: 72 } });
   // hatch door with hinges, wheel handle, corner bolts
   rrect(a, 44, 52, 9, '#dde6ef', { translate: { x: -38, y: 22, z: 70 } });
   new Zdog.Ellipse({ addTo: a, diameter: 26, stroke: 6, color: '#5b7186', translate: { x: -38, y: 22, z: 78 } });
@@ -153,17 +116,6 @@ let beacon, beaconHalo;
   for (const [x, y] of [[-56, 0], [-20, 0], [-56, 44], [-20, 44]]) dot(a, x, y, 76, 5, '#5b7186');
   rrect(a, 8, 14, 3, '#5b7186', { translate: { x: -62, y: 8, z: 68 } });
   rrect(a, 8, 14, 3, '#5b7186', { translate: { x: -62, y: 36, z: 68 } });
-  // serial plate + stencil bars + warning triangle
-  rrect(a, 40, 16, 4, '#22364a', { translate: { x: 34, y: -44, z: 76 } });
-  for (let i = 0; i < 4; i++) rrect(a, 5, 9, 2, '#ffd166', { translate: { x: 22 + i * 9, y: -44, z: 80 } });
-  line(a, [{ x: 52, y: 34 }, { x: 64, y: 52 }, { x: 40, y: 52 }, { x: 52, y: 34 }], 6, '#ffd166', 74);
-  dot(a, 52, 47, 78, 5, '#22364a');
-  // conduit pipe with clamps down the side
-  vcyl(a, 13, 118, '#57b6ff', { translate: { x: 68, y: 0, z: 34 } });
-  for (const y of [-42, 0, 42]) vcyl(a, 19, 10, '#ffd166', { translate: { x: 68, y, z: 34 } });
-  // hazard stripes along bottom red band
-  for (let i = -4; i <= 4; i++)
-    rrect(a, 9, 15, 2, '#ffffff', { translate: { x: i * 16, y: 62, z: 76 - Math.abs(i) * 7 }, rotate: { z: 0.6 } });
 }
 // TANK
 let needle, fuelLevel;
@@ -186,32 +138,10 @@ let needle, fuelLevel;
   needle = new Zdog.Anchor({ addTo: a, translate: { x: -36, y: -26, z: 88 } });
   line(needle, [{ x: 0, y: 4 }, { x: 0, y: -16 }], 6, '#e63946');
   dot(a, -36, -26, 90, 8, '#22364a');
-  // second small gauge
-  new Zdog.Ellipse({ addTo: a, diameter: 34, stroke: 8, fill: true, color: '#22364a', translate: { x: 38, y: -42, z: 74 } });
-  dot(a, 38, -42, 80, 20, '#fff7e6');
-  line(a, [{ x: 38, y: -42 }, { x: 46, y: -50 }], 5, '#2a9d8f', 84);
-  dot(a, 38, -42, 86, 6, '#22364a');
   rrect(a, 26, 92, 12, '#22364a', { translate: { x: 40, y: 6, z: 74 } });
   fuelLevel = rrect(a, 16, 58, 8, '#57b6ff', { translate: { x: 40, y: 20, z: 79 } });
   for (const [x, y, d] of [[36, 36, 6], [44, 24, 5], [37, 10, 4], [43, -2, 4]]) dot(a, x, y, 84, d, '#dff3ff');
   for (let i = 0; i < 6; i++) line(a, [{ x: 22, y: -36 + i * 17 }, { x: i % 2 ? 30 : 34, y: -36 + i * 17 }], 4, '#fff7e6', 80);
-  rrect(a, 58, 12, 5, '#22364a', { translate: { x: -30, y: 34, z: 76 } });
-  rrect(a, 42, 12, 5, '#22364a', { translate: { x: -38, y: 52, z: 76 } });
-  for (let i = 0; i < 4; i++) rrect(a, 8, 7, 2, '#ffd166', { translate: { x: -50 + i * 14, y: 34, z: 80 } });
-  // weld seams, frost band, insulation stripes, warning sign, bolts
-  for (const y of [-44, -20, 22, 46]) line(a, [{ x: -76, y }, { x: 76, y }], 4, '#c75b12', 70);
-  vcyl(a, 167, 16, '#dff3ff', { translate: { y: -52 } });
-  for (let i = -5; i <= 5; i++) dot(a, i * 14, -46 + (Math.abs(i) % 2) * 6, 78 - Math.abs(i) * 6, 5, '#ffffff');
-  for (let i = -3; i <= 3; i++)
-    rrect(a, 8, 34, 3, '#e06a12', { translate: { x: i * 22, y: 12, z: 74 - Math.abs(i) * 8 }, rotate: { z: 0.5 } });
-  line(a, [{ x: -62, y: -2 }, { x: -48, y: 20 }, { x: -76, y: 20 }, { x: -62, y: -2 }], 7, '#ffd166', 74);
-  line(a, [{ x: -62, y: 6 }, { x: -62, y: 14 }], 6, '#22364a', 78);
-  dot(a, -62, 17, 78, 4.5, '#22364a');
-  for (let i = -5; i <= 5; i++) {
-    dot(a, i * 14, -66, 80 - Math.abs(i) * 6, 4, '#7a3a08');
-    dot(a, i * 14, 66, 80 - Math.abs(i) * 6, 4, '#7a3a08');
-    dot(a, i * 14, 0, 80 - Math.abs(i) * 6, 3.6, '#a34d0a');
-  }
 }
 // ENGINE + fins + nozzle + flame/smoke
 let flame, smoke;
@@ -225,8 +155,8 @@ let flame, smoke;
     line(a, [{ x: sx * 96, y: 22 }, { x: sx * 126, y: 72 }], 8, '#ffb3ba', 14);
     line(a, [{ x: sx * 82, y: 6 }, { x: sx * 112, y: 58 }], 6, '#b81f2e', 14);
     line(a, [{ x: sx * 132, y: 84 }, { x: sx * 132, y: 100 }], 7, '#ffffff', 14);
-    for (let i = 0; i < 6; i++)
-      dot(a, sx * (84 + i * 9), 14 + i * 13, 14, 5, '#ffd166');
+    for (let i = 0; i < 3; i++)
+      dot(a, sx * (90 + i * 16), 26 + i * 24, 14, 5, '#ffd166');
     // fin logo: gold circle + star dot + stripe
     new Zdog.Ellipse({ addTo: a, diameter: 34, stroke: 7, fill: true, color: '#ffd166', translate: { x: sx * 112, y: 66, z: 16 } });
     dot(a, sx * 112, 66, 22, 13, '#e63946');
@@ -237,16 +167,10 @@ let flame, smoke;
   line(a, [{ x: 0, y: 6 }, { x: 0, y: 96 }], 30, '#c22f3d', 58);
   line(a, [{ x: 0, y: 18 }, { x: 0, y: 84 }], 8, '#ffb3ba', 72);
   for (const y of [30, 52, 74]) dot(a, 0, y, 74, 6, '#ffd166');
-  // heat-shield tiles + bolts on engine skirt
-  for (let i = -4; i <= 4; i++) for (const y of [-14, 8])
-    rrect(a, 12, 15, 3, i % 2 ? '#3d546e' : '#2b3d52', { translate: { x: i * 15, y, z: 82 - Math.abs(i) * 6 } });
-  for (let i = -5; i <= 5; i++) dot(a, i * 15, -26, 84 - Math.abs(i) * 6, 4, '#7a5a10');
   // layered nozzle rings
   coneDown(a, 96, 78, '#22364a', { translate: { y: 66 } });
   vcyl(a, 84, 12, '#5b7186', { translate: { y: 52 } });
-  vcyl(a, 74, 10, '#8d99ae', { translate: { y: 70 } });
   vcyl(a, 66, 10, '#5b7186', { translate: { y: 88 } });
-  for (let i = -3; i <= 3; i++) dot(a, i * 11, 52, 40 - Math.abs(i) * 4, 4.5, '#22364a');
   vcyl(a, 62, 16, '#101826', { translate: { y: 102 } });
   vcyl(a, 46, 8, '#ff7b1c', { translate: { y: 108 } });
   flame = new Zdog.Anchor({ addTo: a, translate: { y: 112 } });
@@ -278,28 +202,17 @@ let flame, smoke;
     for (const y of [-64, 40]) {
       line(a, [{ x: sx * 98, y }, { x: sx * 72, y }], 14, '#57b6ff', 6);
       vcyl(a, 26, 12, '#2a9d8f', { translate: { x: sx * 84, y, z: 6 } });
-      dot(a, sx * 84, y - 8, 20, 5, '#ffd166');
-      dot(a, sx * 84, y + 8, 20, 5, '#ffd166');
     }
-    // thinner parallel line + clamps + flow arrows
-    vcyl(a, 9, 190, '#ffd166', { translate: { x: sx * 114, y: 2, z: -6 } });
-    for (const y of [-70, 0, 70]) line(a, [{ x: sx * 98, y }, { x: sx * 114, y }], 8, '#8d99ae', -2);
-    for (const y of [-38, 24, 84]) {
+    for (const y of [-38, 36]) {
       line(a, [{ x: sx * 98, y: y - 12 }, { x: sx * 98, y: y + 8 }], 7, '#ffffff', 16);
       line(a, [{ x: sx * 91, y: y }, { x: sx * 98, y: y + 10 }, { x: sx * 105, y: y }], 7, '#ffffff', 16);
     }
-    // small pressure gauge on pipe
-    new Zdog.Ellipse({ addTo: a, diameter: 30, stroke: 7, fill: true, color: '#22364a', translate: { x: sx * 98, y: 52, z: 22 } });
-    dot(a, sx * 98, 52, 28, 17, '#fff7e6');
-    line(a, [{ x: sx * 98, y: 52 }, { x: sx * 104, y: 45 }], 4, '#e63946', 32);
-    // flange bolts top/bottom
-    for (const y of [-98, 108]) for (const d of [-9, 9]) dot(a, sx * 98 + d, y, 16, 5, '#ffd166');
   }
 }
 const stars = [];
 let seed = 42;
 const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-for (let i = 0; i < 90; i++) stars.push({ x: rnd() * W, y: rnd() * H, r: 1.4 + rnd() * 2.8, p: rnd() * TAU });
+for (let i = 0; i < 45; i++) stars.push({ x: rnd() * W, y: rnd() * H, r: 1.4 + rnd() * 2.8, p: rnd() * TAU });
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.16) || SEGS[SEGS.length - 1];
@@ -388,107 +301,111 @@ function drawFrame(t) {
     g.beginPath(); g.arc(s.x, s.y, s.r, 0, TAU); g.fill();
   }
   g.globalAlpha = 1;
-  // nebula blobs
-  for (const [nx, ny, nr, nc] of [[210, 760, 300, 'rgba(106,95,176,0.16)'], [880, 1080, 340, 'rgba(42,157,143,0.13)'], [760, 420, 240, 'rgba(87,182,255,0.12)']]) {
-    const ng = g.createRadialGradient(nx, ny, 10, nx, ny, nr);
-    ng.addColorStop(0, nc); ng.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = ng; g.fillRect(nx - nr, ny - nr, nr * 2, nr * 2);
-  }
-  // shooting star (brief, twice)
-  for (const t0 of [5.2, 15.8]) {
-    const sp = (t - t0) / 0.9;
-    if (sp > 0 && sp < 1) {
-      const sx = 180 + sp * 620, sy = 300 + sp * 260;
-      const sg = g.createLinearGradient(sx, sy, sx - 150, sy - 63);
-      sg.addColorStop(0, 'rgba(255,255,255,0.95)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
-      g.strokeStyle = sg; g.lineWidth = 5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx - 150, sy - 63); g.stroke();
-    }
-  }
   // ringed planet with bands
   g.save();
-  g.beginPath(); g.arc(918, 330, 74, 0, TAU); g.clip();
-  g.fillStyle = '#2a9d8f'; g.fillRect(844, 256, 148, 148);
+  g.beginPath(); g.arc(930, 318, 52, 0, TAU); g.clip();
+  g.fillStyle = '#2a9d8f'; g.fillRect(878, 266, 104, 104);
   g.fillStyle = 'rgba(255,255,255,0.22)';
-  g.fillRect(844, 292, 148, 16); g.fillRect(844, 330, 148, 22); g.fillRect(844, 368, 148, 12);
-  g.fillStyle = 'rgba(10,40,50,0.25)'; g.fillRect(844, 256, 60, 148);
-  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.arc(892, 300, 26, 0, TAU); g.fill();
+  g.fillRect(878, 300, 104, 12); g.fillRect(878, 330, 104, 14);
+  g.fillStyle = 'rgba(10,40,50,0.25)'; g.fillRect(878, 266, 42, 104);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.arc(912, 296, 18, 0, TAU); g.fill();
   g.restore();
-  g.strokeStyle = '#ffd166'; g.lineWidth = 13;
-  g.beginPath(); g.ellipse(918, 344, 128, 30, -0.32, 0, TAU); g.stroke();
-  g.strokeStyle = 'rgba(255,209,102,0.45)'; g.lineWidth = 6;
-  g.beginPath(); g.ellipse(918, 344, 152, 38, -0.32, 0, TAU); g.stroke();
+  g.strokeStyle = '#ffd166'; g.lineWidth = 10;
+  g.beginPath(); g.ellipse(930, 330, 92, 22, -0.32, 0, TAU); g.stroke();
   // moon with craters + terminator
-  g.fillStyle = '#f4f6f8'; g.beginPath(); g.arc(122, 336, 42, 0, TAU); g.fill();
+  g.fillStyle = '#f4f6f8'; g.beginPath(); g.arc(118, 330, 32, 0, TAU); g.fill();
   g.fillStyle = 'rgba(141,153,174,0.55)';
-  for (const [cx2, cy2, cr] of [[106, 322, 11], [138, 350, 8], [120, 356, 6], [142, 320, 5], [98, 346, 5]]) {
+  for (const [cx2, cy2, cr] of [[106, 320, 8], [132, 344, 6], [116, 350, 5]]) {
     g.beginPath(); g.arc(cx2, cy2, cr, 0, TAU); g.fill();
   }
-  g.fillStyle = 'rgba(10,21,38,0.28)'; g.beginPath(); g.arc(144, 336, 38, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(10,21,38,0.28)'; g.beginPath(); g.arc(136, 330, 29, 0, TAU); g.fill();
   const glow = g.createRadialGradient(W / 2, 900, 60, W / 2, 900, 640);
-  glow.addColorStop(0, 'rgba(87,182,255,0.26)'); glow.addColorStop(1, 'rgba(87,182,255,0)');
+  glow.addColorStop(0, 'rgba(87,182,255,0.16)'); glow.addColorStop(1, 'rgba(87,182,255,0)');
   g.fillStyle = glow; g.fillRect(0, 200, W, 1400);
-  // drifting clouds
-  g.fillStyle = 'rgba(220,238,255,0.10)';
-  for (const [cx3, cy3, s] of [[150, 1180, 1], [920, 860, 0.8], [860, 1380, 1.15]]) {
-    const ox = Math.sin(t * 0.22 + cx3) * 26;
-    for (const [dx, dy, r] of [[0, 0, 52], [48, 8, 40], [-48, 10, 38], [8, -22, 42]]) {
-      g.beginPath(); g.arc(cx3 + ox + dx * s, cy3 + dy * s, r * s, 0, TAU); g.fill();
+  // two soft spotlight beams aimed at the rocket (kept per Bee, low alpha so it stays calm)
+  for (const sx of [-1, 1]) {
+    const fx = W / 2 + sx * 372, fy = 1512;
+    const beam = g.createLinearGradient(fx, fy, W / 2, 1180);
+    beam.addColorStop(0, 'rgba(255,224,150,0.20)');
+    beam.addColorStop(1, 'rgba(255,224,150,0.02)');
+    g.fillStyle = beam;
+    g.beginPath();
+    g.moveTo(fx, fy);
+    g.lineTo(W / 2 + sx * 60, 1120);
+    g.lineTo(W / 2 - sx * 150, 1260);
+    g.closePath(); g.fill();
+    // fixture: small pole + lamp head + warm glow dot
+    g.strokeStyle = '#5b7186'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(fx, fy + 42); g.lineTo(fx, fy); g.stroke();
+    g.fillStyle = '#ffd166';
+    g.beginPath(); g.arc(fx, fy - 6, 13, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,209,102,0.35)';
+    g.beginPath(); g.arc(fx, fy - 6, 26, 0, TAU); g.fill();
+  }
+  // launch tower (kept per Bee): slim truss left of the rocket, crane arm, blinking top lamp
+  {
+    const tx = 148, tw = 92, ty0 = 668, ty1 = 1546;
+    g.strokeStyle = 'rgba(141,153,174,0.85)'; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(tx, ty0); g.lineTo(tx, ty1);
+    g.moveTo(tx + tw, ty0); g.lineTo(tx + tw, ty1);
+    g.stroke();
+    g.lineWidth = 6;
+    const rows = 7, rh = (ty1 - ty0) / rows;
+    g.beginPath();
+    for (let i = 0; i <= rows; i++) {
+      const y = ty0 + i * rh;
+      g.moveTo(tx, y); g.lineTo(tx + tw, y);
+      if (i < rows) {
+        g.moveTo(tx, y); g.lineTo(tx + tw, y + rh);
+        g.moveTo(tx + tw, y); g.lineTo(tx, y + rh);
+      }
     }
+    g.stroke();
+    // top cabin + blinking beacon
+    g.fillStyle = '#22364a'; roundRect(g, tx - 8, ty0 - 44, tw + 16, 48, 10); g.fill();
+    const tb = 0.5 + 0.5 * Math.sin(t * 4.4);
+    g.fillStyle = `rgba(255,51,85,${0.35 + tb * 0.65})`;
+    g.beginPath(); g.arc(tx + tw / 2, ty0 - 58, 9, 0, TAU); g.fill();
+    g.fillStyle = `rgba(255,51,85,${tb * 0.25})`;
+    g.beginPath(); g.arc(tx + tw / 2, ty0 - 58, 22, 0, TAU); g.fill();
+    // small warm lamps down the tower
+    g.fillStyle = '#ffd166';
+    for (let i = 1; i < rows; i += 2) {
+      g.beginPath(); g.arc(tx - 4, ty0 + i * rh, 7, 0, TAU); g.fill();
+      g.beginPath(); g.arc(tx + tw + 4, ty0 + i * rh, 7, 0, TAU); g.fill();
+    }
+    // crane arm toward the rocket + cable + hook ball
+    const cy = ty0 + rh * 1.55;
+    g.strokeStyle = 'rgba(141,153,174,0.9)'; g.lineWidth = 7;
+    g.beginPath();
+    g.moveTo(tx + tw / 2, ty0 - 10); g.lineTo(356, cy);
+    g.moveTo(tx + tw, cy); g.lineTo(356, cy);
+    g.moveTo(356, cy); g.lineTo(356, cy + 92);
+    g.stroke();
+    g.strokeStyle = '#ffd166'; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(tx + tw, cy); g.lineTo(356, cy); g.stroke();
+    g.fillStyle = '#ffd166';
+    g.beginPath(); g.arc(356, cy + 104, 13, 0, TAU); g.fill();
   }
-  // launch tower (left) with truss, platforms, crane arm, blinking lights
-  const tx = 96, tw = 92, tTop = 560, tBot = 1548;
-  g.strokeStyle = 'rgba(141,153,174,0.85)'; g.lineWidth = 9; g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(tx, tBot); g.lineTo(tx, tTop); g.moveTo(tx + tw, tBot); g.lineTo(tx + tw, tTop);
-  for (let y = tTop; y < tBot; y += 110) {
-    g.moveTo(tx, y); g.lineTo(tx + tw, y + 110);
-    g.moveTo(tx + tw, y); g.lineTo(tx, y + 110);
-    g.moveTo(tx - 14, y); g.lineTo(tx + tw + 14, y);
+  // simple launch platform with a few hazard diamonds
+  g.fillStyle = '#16263c'; roundRect(g, 240, 1548, 600, 30, 14); g.fill();
+  g.fillStyle = '#22364a'; roundRect(g, 310, 1522, 460, 30, 14); g.fill();
+  g.fillStyle = ignite > 0.02 ? 'rgba(255,140,40,0.30)' : 'rgba(0,0,0,0.35)';
+  g.beginPath(); g.ellipse(W / 2, 1556, 280, 38, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,209,102,0.75)';
+  for (let i = -2; i <= 2; i++) {
+    const hx = W / 2 + i * 118;
+    g.save(); g.translate(hx, 1563); g.rotate(Math.PI / 4);
+    g.fillRect(-11, -11, 22, 22); g.restore();
   }
-  g.stroke();
-  g.fillStyle = '#33475e';
-  for (const y of [660, 920, 1180, 1440]) { roundRect(g, tx - 22, y, tw + 44, 20, 8); g.fill(); }
-  g.fillStyle = '#22364a'; roundRect(g, tx - 8, tTop - 64, tw + 16, 64, 10); g.fill();
-  g.strokeStyle = 'rgba(255,209,102,0.9)'; g.lineWidth = 10;
-  g.beginPath(); g.moveTo(tx + tw, 700); g.lineTo(356, 700); g.stroke();
-  g.strokeStyle = 'rgba(141,153,174,0.7)'; g.lineWidth = 5;
-  g.beginPath(); g.moveTo(tx + tw / 2, tTop - 64); g.lineTo(356, 700); g.stroke();
-  g.beginPath(); g.moveTo(356, 700); g.lineTo(356, 748); g.stroke();
-  g.fillStyle = '#ffd166'; g.beginPath(); g.arc(356, 758, 13, 0, TAU); g.fill();
-  for (let i = 0; i < 5; i++) {
-    const on = Math.sin(t * 4 + i * 1.7) > 0;
-    g.fillStyle = on ? '#ff3355' : 'rgba(255,51,85,0.25)';
-    g.beginPath(); g.arc(tx + tw / 2, tTop - 84 - (i === 0 ? 0 : 0), i === 0 ? 11 : 0, 0, TAU); g.fill();
-    g.fillStyle = on ? '#ffd166' : 'rgba(255,209,102,0.3)';
-    g.beginPath(); g.arc(tx - 22, 670 + i * 260, 8, 0, TAU); g.fill();
-    g.beginPath(); g.arc(tx + tw + 22, 670 + i * 260, 8, 0, TAU); g.fill();
-  }
-  // floodlight cones toward rocket
-  for (const [fx, fy] of [[tx + tw + 30, 1450], [W - 120, 1450]]) {
-    const fg = g.createLinearGradient(fx, fy, W / 2, 1050);
-    fg.addColorStop(0, 'rgba(255,243,176,0.20)'); fg.addColorStop(1, 'rgba(255,243,176,0)');
-    g.fillStyle = fg;
-    g.beginPath(); g.moveTo(fx, fy); g.lineTo(W / 2 - 190, 980); g.lineTo(W / 2 + 190, 980); g.closePath(); g.fill();
-    g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(fx, fy, 13, 0, TAU); g.fill();
-    g.fillStyle = '#33475e'; g.fillRect(fx - 6, fy + 10, 12, 92);
-  }
-  // launch platform + ground markings
-  g.fillStyle = '#16263c'; roundRect(g, 190, 1548, 700, 34, 14); g.fill();
-  g.fillStyle = '#22364a'; roundRect(g, 250, 1518, 580, 34, 14); g.fill();
-  for (let i = 0; i < 9; i++) {
-    g.fillStyle = i % 2 ? '#ffd166' : '#22364a';
-    g.save(); g.translate(272 + i * 62, 1565); g.rotate(0.6); g.fillRect(-14, -12, 28, 24); g.restore();
-  }
-  g.fillStyle = ignite > 0.02 ? 'rgba(255,140,40,0.35)' : 'rgba(0,0,0,0.35)';
-  g.beginPath(); g.ellipse(W / 2, 1560, 310, 44, 0, 0, TAU); g.fill();
   illo.updateRenderGraph();
   g.drawImage(illoCanvas, 0, -60);
   // launch sparks
   if (ignite > 0.02) {
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 18; i++) {
       const ph = ((t * 2.6 + i * 0.37) % 1);
-      const ang = (i / 42) * TAU + Math.sin(i * 7) * 0.4;
+      const ang = (i / 18) * TAU + Math.sin(i * 7) * 0.4;
       const rr = 40 + ph * 300;
       const px = W / 2 + Math.cos(ang) * rr;
       const py = 1490 - lift * 1.5 + Math.sin(ang) * rr * 0.32 + ph * 90;

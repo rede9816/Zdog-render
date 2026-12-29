@@ -241,16 +241,27 @@ function drawFrame(t) {
 }
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+// Frame antara JPEG q95 (PSNR ±50 dB vs PNG, ±15% lebih kecil, encode jauh
+// lebih cepat); --format png tetap tersedia untuk cek satu frame.
+const encode = (canvas, format, quality) =>
+  format === 'png' ? canvas.toBuffer('image/png')
+    : canvas.toBuffer('image/jpeg', quality);
 if (opt('--at') !== null) {
   const t = parseFloat(opt('--at'));
-  fs.writeFileSync(opt('--out'), drawFrame(t).toBuffer('image/png'));
-  console.log('frame', t, '->', opt('--out'));
+  const out = opt('--out');
+  const format = opt('--format') || (out.endsWith('.jpg') ? 'jpg' : 'png');
+  fs.writeFileSync(out, encode(drawFrame(t), format, parseInt(opt('--quality') || '95', 10)));
+  console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
   const from = parseInt(opt('--from') || '115'), to = parseInt(opt('--to') || '646');
+  const format = opt('--format') || 'jpg';
+  const quality = parseInt(opt('--quality') || '95', 10);
+  const ext = format === 'png' ? '.png' : '.jpg';
   for (let f = from; f <= to; f++) {
-    fs.writeFileSync(path.join(dir, 'frame' + String(f).padStart(4, '0') + '.png'), drawFrame(f / FPS).toBuffer('image/png'));
+    fs.writeFileSync(path.join(dir, 'frame' + String(f).padStart(4, '0') + ext),
+      encode(drawFrame(f / FPS), format, quality));
     if (f % 120 === 0) console.log(f);
   }
-  console.log('done', from, to);
-} else { console.error('usage: --frames <dir> --from --to | --at <sec> --out <png>'); process.exit(1); }
+  console.log('done', from, to, format, quality);
+} else { console.error('usage: --frames <dir> --from --to [--format jpg|png] | --at <sec> --out <file>'); process.exit(1); }

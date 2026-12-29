@@ -1,3 +1,3 @@
-audio-timbangan.m4a zdog/assets/audio-final.m4a
-font-mouse.ttf zdog/assets/Poppins-Bold.ttf
-film25d.tar.gz build-assets/film25d.tar.gz
+audio-struk.m4a zdog/assets/audio-final.m4a
+font-struk.ttf zdog/assets/Poppins-Bold.ttf
+film-struk.tar.gz build-assets/film25d.tar.gz

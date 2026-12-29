@@ -1,61 +1,45 @@
 {
- "duration": 27.13,
+ "duration": 19.607,
  "segments": [
   {
    "i": 1,
-   "start": 1.02,
-   "end": 4.668,
-   "text": "Beli sekilo di pasar, pulang kok kurang? Timbangannya yang salah, atau...",
-   "label": "SEKILO KOK KURANG?",
-   "caption": "Beli sekilo, pulang\nkok kurang?"
+   "start": 0.18,
+   "end": 4.015,
+   "text": "Struk belanja disimpan sebulan, tulisannya hilang. Padahal itu bukti bayarmu.",
+   "label": "STRUK KOK PUDAR?",
+   "caption": "Struk disimpan sebulan,\ntulisannya hilang"
   },
   {
    "i": 2,
-   "start": 4.808,
-   "end": 8.487,
-   "text": "Di dalamnya ada sensor load cell. Kena beban, dia melengkung super kecil.",
-   "label": "SENSOR LOAD CELL",
-   "caption": "Sensor load cell\nmelengkung super kecil"
+   "start": 4.135,
+   "end": 7.741,
+   "text": "Printer ini tidak pakai tinta. Kepalanya memanaskan kertas khusus.",
+   "label": "KEPALA PEMANAS",
+   "caption": "Printer ini\ntidak pakai tinta"
   },
   {
    "i": 3,
-   "start": 8.627,
-   "end": 10.972,
-   "text": "Lengkungan itu diubah chip jadi angka kilo di layar.",
-   "label": "CHIP + LAYAR",
-   "caption": "Diubah chip jadi\nangka kilo di layar"
+   "start": 7.861,
+   "end": 11.404,
+   "text": "Panasnya bikin lapisan kimia di kertas berubah jadi hitam, membentuk tulisan.",
+   "label": "LAPISAN KIMIA",
+   "caption": "Lapisan kimia\nberubah jadi hitam"
   },
   {
    "i": 4,
-   "start": 11.112,
-   "end": 14.895,
-   "text": "Tapi kalibrasinya bisa digeser. Sekilo di layar, aslinya sembilan ons.",
-   "label": "KALIBRASI DIGESER",
-   "caption": "Sekilo di layar,\naslinya sembilan ons"
+   "start": 11.524,
+   "end": 15.281,
+   "text": "Kena panas matahari atau gesekan dompet, lapisannya rusak. Tulisan pun pudar.",
+   "label": "KENA PANAS, PUDAR",
+   "caption": "Kena panas, tulisan\npun pudar"
   },
   {
    "i": 5,
-   "start": 15.035,
-   "end": 18.652,
-   "text": "Selisih seratus gram sepele? Sehari seratus pembeli, hilang sepuluh kilo.",
-   "label": "HILANG 10 KILO",
-   "caption": "Seratus pembeli,\nhilang sepuluh kilo"
-  },
-  {
-   "i": 6,
-   "start": 18.792,
-   "end": 22.885,
-   "text": "Makanya timbangan dagang wajib ditera dan disegel. Segel rusak? Curiga.",
-   "label": "WAJIB DITERA + SEGEL",
-   "caption": "Segelnya rusak?\nPatut curiga"
-  },
-  {
-   "i": 7,
-   "start": 23.025,
-   "end": 26.73,
-   "text": "Triknya, bawa gula kemasan sekilo buat pembanding. Kamu pernah ditimbang kurang?",
-   "label": "PERNAH DITIMBANG KURANG?",
-   "caption": "Kamu pernah\nditimbang kurang?"
+   "start": 15.401,
+   "end": 19.187,
+   "text": "Struk penting? Foto dulu, jauhkan dari panas. Pernah hilang tulisanmu?",
+   "label": "FOTO DULU!",
+   "caption": "Struk penting?\nFoto dulu"
   }
  ]
 }

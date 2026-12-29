@@ -4,58 +4,58 @@
   {
    "i": 1,
    "start": 0.12,
-   "end": 3.119,
-   "text": "Roket ini kelihatan simpel, tapi isinya rumit banget.",
-   "label": "ROKET TERURAI",
-   "caption": "Roket ini kelihatan simpel,\ntapi isinya rumit banget"
+   "end": 3.48,
+   "text": "Robot ini kelihatan lucu banget, tapi isinya serius banget.",
+   "label": "ROBOT TERURAI",
+   "caption": "Robot ini kelihatan lucu banget,\ntapi isinya serius banget"
   },
   {
    "i": 2,
-   "start": 3.279,
-   "end": 6.752,
-   "text": "Di ujung ada hidung kerucut dan jendela kru, biar tetap aman.",
-   "label": "HIDUNG + JENDELA KRU",
-   "caption": "Di ujung ada hidung kerucut\ndan jendela kru"
+   "start": 3.6,
+   "end": 7.141,
+   "text": "Di kepalanya ada chip otak kecil, pengatur semua gerakannya.",
+   "label": "CHIP OTAK",
+   "caption": "Di kepalanya ada chip otak kecil,\npengatur semua gerakannya"
   },
   {
    "i": 3,
-   "start": 6.912,
-   "end": 10.893,
-   "text": "Badannya penuh panel, rivet, dan tulisan, bukan sekadar tabung polos.",
-   "label": "PANEL + RIVET",
-   "caption": "Badannya penuh panel,\nrivet, dan tulisan"
+   "start": 7.261,
+   "end": 11.005,
+   "text": "Badannya ada panel dan meter baterai, biar ketahuan sisa tenaganya.",
+   "label": "PANEL + METER BATERAI",
+   "caption": "Badannya ada panel dan\nmeter baterai"
   },
   {
    "i": 4,
-   "start": 11.053,
-   "end": 13.984,
-   "text": "Di tengah ada tangki bahan bakar, ini yang paling berat.",
-   "label": "TANGKI BAHAN BAKAR",
-   "caption": "Di tengah ada\ntangki bahan bakar"
+   "start": 11.125,
+   "end": 14.598,
+   "text": "Di dalamnya ada baterai inti dan kabel-kabel, sumber tenaganya.",
+   "label": "BATERAI INTI + KABEL",
+   "caption": "Di dalamnya ada baterai inti\ndan kabel-kabel"
   },
   {
    "i": 5,
-   "start": 14.144,
-   "end": 17.515,
-   "text": "Sirip menjaga arah, nozzle di bawah mengatur dorongan mesinnya.",
-   "label": "SIRIP + NOZZLE",
-   "caption": "Sirip menjaga arah,\nnozzle mengatur dorongan"
+   "start": 14.718,
+   "end": 17.987,
+   "text": "Tangannya bersendi lentur dan bisa mencapit, buat mengambil barang.",
+   "label": "TANGAN CAPIT",
+   "caption": "Tangannya bersendi lentur\ndan bisa mencapit"
   },
   {
    "i": 6,
-   "start": 17.675,
-   "end": 21.487,
-   "text": "Pipa-pipanya menyalurkan bahan bakar, kecil tapi tidak boleh bocor.",
-   "label": "PIPA BAHAN BAKAR",
-   "caption": "Pipa-pipanya menyalurkan\nbahan bakar"
+   "start": 18.107,
+   "end": 21.105,
+   "text": "Kakinya pakai roda besar, jadi jalannya halus dan cepat.",
+   "label": "KAKI RODA",
+   "caption": "Kakinya pakai roda besar,\njalannya halus dan cepat"
   },
   {
    "i": 7,
-   "start": 21.647,
-   "end": 24.544,
-   "text": "Disatukan lagi... tiga, dua, satu, meluncur!",
-   "label": "MELUNCUR!",
-   "caption": "Tiga, dua, satu...\nmeluncur!"
+   "start": 21.225,
+   "end": 24.63,
+   "text": "Disatukan lagi... mata menyala, halo, aku siap membantu!",
+   "label": "SIAP MEMBANTU!",
+   "caption": "Mata menyala, halo,\naku siap membantu!"
   }
  ]
 }

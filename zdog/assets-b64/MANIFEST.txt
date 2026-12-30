@@ -1,4 +1,4 @@
-audio-flashdisk.m4a zdog/assets/audio-final.m4a
-cover-flashdisk.jpg zdog/assets/cover.jpg
-film-flashdisk.tar.gz build-assets/film25d.tar.gz
-font-flashdisk.ttf zdog/assets/Poppins-Bold.ttf
+audio-story.m4a zdog/assets/audio-final.m4a
+cover-story.jpg zdog/assets/cover.jpg
+film-story.tar.gz build-assets/film25d.tar.gz
+font-story.ttf zdog/assets/Poppins-Bold.ttf

@@ -90,9 +90,9 @@ const ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 const easeOutBack = v => { v = clamp01(v); const c = 1.35; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
 const easeInOut = v => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
 const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.12) || SEGS[SEGS.length - 1];
-const ACTIVE = { 2: 'konektor', 3: 'controller', 4: 'nand' };
+const ACTIVE = { 1: 'casingAtas', 2: 'controller', 3: 'controller', 4: 'nand' };
 const ORDER = ['konektor', 'casingAtas', 'controller', 'nand', 'casingBawah'];
-const T_IN = 124 / 30, T_OUT = 394 / 30, T_EXP = SEGS[1].start + 0.35, T_RE = SEGS[4].start - 0.85;
+const T_IN = 719 / 30, T_OUT = 1095 / 30, T_EXP = SEGS[0].start + 0.35, T_RE = 35.55;
 function partExplode(t, name) {
   const idx = ORDER.indexOf(name);
   if (idx < 0) return ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
@@ -129,7 +129,7 @@ function drawFrame(t) {
   const setVis = (anc, v) => { (anc.children || []).forEach(c => { if ('visible' in c) c.visible = v; setVis(c, v); }); };
   for (const name of ['controller', 'nand']) setVis(parts[name].anchor, partExplode(t, name) > 0.12);
   if (basePlate) setVis(basePlate, e < 0.45);
-  if (controllerChip) controllerChip.color = seg.i === 3 && Math.sin(t * 8) > 0 ? '#4a3a2b' : '#14141f';
+  if (controllerChip) controllerChip.color = (seg.i === 2 || seg.i === 3) && Math.sin(t * 8) > 0 ? '#4a3a2b' : '#14141f';
   if (nandChip) nandChip.color = seg.i === 4 && Math.sin(t * 8) > 0 ? '#2a2a4a' : '#14141f';
   if (ledDot) ledDot.color = Math.sin(t * 6) > 0 ? '#ff3b30' : '#7a1e1e';
   const main = createCanvas(W, H); const g = main.getContext('2d');
@@ -154,7 +154,7 @@ function drawFrame(t) {
   // laptop layar merah kanan atas
   g.save(); g.translate(892, 392); g.rotate(0.05);
   g.fillStyle = '#14141f'; roundRect(g, -118, -92, 236, 164, 16); g.fill();
-  g.fillStyle = seg.i >= 3 ? '#e2303a' : '#7a1e1e'; roundRect(g, -102, -76, 204, 132, 10); g.fill();
+  g.fillStyle = seg.i >= 2 ? '#e2303a' : '#7a1e1e'; roundRect(g, -102, -76, 204, 132, 10); g.fill();
   g.fillStyle = '#ffffff'; g.font = '700 84px Poppins, sans-serif'; g.textAlign = 'center';
   g.fillText('!', 0, 34);
   g.fillStyle = '#23233a'; roundRect(g, -134, 72, 268, 30, 10); g.fill();
@@ -175,7 +175,7 @@ function drawFrame(t) {
     g.restore();
   }
   // overlay keyboard mengetik sendiri (seg 3)
-  if (seg.i === 3) {
+  if (seg.i === 2 || seg.i === 3) {
     const a = ease((t - seg.start) / 0.35);
     g.save(); g.globalAlpha = a; g.translate(838, 1362); g.rotate(-0.05);
     g.fillStyle = '#23233a'; roundRect(g, -168, -86, 336, 172, 22); g.fill();
@@ -192,7 +192,7 @@ function drawFrame(t) {
     g.strokeStyle = '#7dff9a'; g.lineWidth = 6; roundRect(g, 56, 1252, 360, 196, 18); g.stroke();
     g.font = '700 40px Poppins, sans-serif'; g.textAlign = 'left';
     const lines = ['> ketik sendiri', '> perintah jalan', '> dalam 3 detik'];
-    const shown = Math.min(3, 1 + Math.floor((t - seg.start) / 1.05));
+    const shown = Math.min(3, 1 + Math.floor(Math.max(0, t - 29.79) / 1.05));
     for (let i = 0; i < shown; i++) { g.fillStyle = i === 2 ? '#ff5a5a' : '#7dff9a'; g.fillText(lines[i], 84, 1312 + i * 56); }
     g.restore();
   }
@@ -228,8 +228,8 @@ function drawFrame(t) {
   g.font = '700 54px Poppins, sans-serif';
   const lw = g.measureText(label).width + 84;
   g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, -lw / 2, -42, lw, 96, 48); g.fill();
-  g.fillStyle = seg.i === 3 || seg.i === 4 ? '#ff5a5a' : '#ffd23a'; roundRect(g, -lw / 2, -48, lw, 96, 48); g.fill();
-  g.fillStyle = seg.i === 3 || seg.i === 4 ? '#ffffff' : '#3a1c04'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = seg.i >= 2 ? '#ff5a5a' : '#ffd23a'; roundRect(g, -lw / 2, -48, lw, 96, 48); g.fill();
+  g.fillStyle = seg.i >= 2 ? '#ffffff' : '#3a1c04'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(label, 0, 4); g.restore();
   // subtitle frameless
   const lines = seg.caption.split('\n');
@@ -256,7 +256,7 @@ if (opt('--at') !== null) {
   console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
-  const from = parseInt(opt('--from') || '124'), to = parseInt(opt('--to') || '393');
+  const from = parseInt(opt('--from') || '719'), to = parseInt(opt('--to') || '1094');
   const format = opt('--format') || 'jpg', quality = parseInt(opt('--quality') || '95', 10);
   const ext = format === 'png' ? '.png' : '.jpg';
   for (let f = from; f <= to; f++) {

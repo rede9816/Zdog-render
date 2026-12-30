@@ -1,53 +1,77 @@
 {
- "duration": 19.47,
+ "duration": 66.49,
  "segments": [
   {
    "i": 1,
-   "start": 0.12,
-   "end": 4.04,
-   "text": "Flashdisk ini sengaja ditinggal. Labelnya gaji karyawan, biar kamu penasaran.",
-   "label": "JANGAN COLOK!",
-   "caption": "Flashdisk ini sengaja ditinggal,\nlabelnya gaji karyawan"
+   "start": 23.96,
+   "end": 26.58,
+   "label": "BUKAN FLASHDISK!",
+   "caption": "Ternyata flashdisk itu\nbukan flashdisk"
   },
   {
    "i": 2,
-   "start": 4.12,
-   "end": 6.61,
-   "text": "Sekali dicolok, isinya belum tentu file.",
-   "label": "ISINYA BELUM TENTU FILE",
-   "caption": "Sekali dicolok,\nisinya belum tentu file"
+   "start": 26.58,
+   "end": 29.71,
+   "label": "MENYAMAR JADI KEYBOARD",
+   "caption": "Chip di dalamnya menyamar\njadi keyboard"
   },
   {
    "i": 3,
-   "start": 6.69,
-   "end": 10.52,
-   "text": "Ada yang menyamar jadi keyboard, lalu mengetik perintah sendiri dalam hitungan detik.",
-   "label": "MENYAMAR JADI KEYBOARD",
-   "caption": "Mengetik perintah sendiri\ndalam hitungan detik"
+   "start": 29.79,
+   "end": 32.87,
+   "label": "MENGETIK SENDIRI!",
+   "caption": "Dalam hitungan detik,\ndia mengunduh program jahat"
   },
   {
    "i": 4,
-   "start": 10.6,
-   "end": 13.04,
-   "text": "Ada juga file jebakan yang menunggu kamu klik.",
-   "label": "FILE JEBAKAN",
-   "caption": "Ada file jebakan\nmenunggu kamu klik"
+   "start": 32.87,
+   "end": 36.5,
+   "label": "LOGIN BISA DIINTIP",
+   "caption": "File kerja dan sesi login\nsemua bisa diintip"
+  }
+ ],
+ "narration": [
+  {
+   "i": 1,
+   "start": 0.12,
+   "end": 4.77,
+   "text": "Jangan colok flashdisk ini! Laptopku bergerak sendiri, padahal tanganku tidak menyentuh apa-apa."
+  },
+  {
+   "i": 2,
+   "start": 4.85,
+   "end": 15.17,
+   "text": "Semua gara-gara flashdisk yang kutemu di parkiran pagi itu. Labelnya gaji karyawan. Temanku nyeletuk, colok aja, siapa tahu isinya penting. Jujur, aku juga penasaran. Dan di situlah jebakannya bekerja."
+  },
+  {
+   "i": 3,
+   "start": 15.25,
+   "end": 29.71,
+   "text": "Begitu kucolok, tidak ada folder gaji yang terbuka. Yang muncul malah jendela perintah hitam. Kursor bergerak sendiri, mengetik cepat seperti ada orang tak terlihat di sebelahku. Ternyata flashdisk itu bukan flashdisk. Di dalamnya ada chip yang menyamar jadi keyboard, dan laptopku percaya begitu saja."
+  },
+  {
+   "i": 4,
+   "start": 29.79,
+   "end": 41.34,
+   "text": "Dalam hitungan detik, dia mengunduh program jahat dan mematikan perlindungan. Aku cuma bengong. File kerja, sesi login yang masih terbuka, semua bisa diintip. Dan yang paling ngeri, sesudah itu dia bisa masuk lagi kapan pun, tanpa flashdisk itu."
   },
   {
    "i": 5,
-   "start": 13.12,
-   "end": 16.72,
-   "text": "Jadi jangan colok ke laptop pribadi. Serahkan ke satpam atau IT.",
-   "label": "SERAHKAN KE SATPAM / IT",
-   "caption": "Jangan colok laptop pribadi,\nserahkan ke satpam atau IT"
+   "start": 41.42,
+   "end": 50.59,
+   "text": "Untung aku cepat cabut dan matikan internet. Kubawa ke tim IT. Kata mereka, flashdisk murah begini memang sengaja disebar, kadang belasan sekaligus, menunggu orang penasaran seperti aku."
   },
   {
    "i": 6,
-   "start": 16.8,
-   "end": 19.17,
-   "text": "Kamu bakal colok, atau langsung buang?",
-   "label": "COLOK ATAU BUANG?",
-   "caption": "Kamu bakal colok,\natau langsung buang?"
+   "start": 50.67,
+   "end": 60.6,
+   "text": "Jadi kalau kamu nemu, jangan colok ke laptop pribadi. Serahkan ke satpam atau IT. Sudah terlanjur? Cabut, putuskan internet, jangan login bank, pindai laptopmu, ganti password dari HP lain."
+  },
+  {
+   "i": 7,
+   "start": 60.68,
+   "end": 66.14,
+   "text": "Yang berbahaya bukan flashdisknya, tapi penasaran kita. Kalau kamu yang nemu besok pagi, kamu colok atau buang?"
   }
  ]
 }

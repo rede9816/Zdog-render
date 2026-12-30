@@ -93,10 +93,43 @@ for (const s of parts.filter(x => x.type === 'zdog')) {
   lap(`frame Zdog ${s.a}-${s.b} selesai`);
 }
 
-// --- Verifikasi kelengkapan chunk ini ---
-const missing = [];
-for (let i = from; i <= to; i++) {
-  if (!fs.existsSync(path.join(framesDir, frameName(i)))) missing.push(i);
+// --- Overlay cover (opsional, dari render.json: cover) ---
+// Cover tampil penuh dari frame cover.from, lalu zoom+fade keluar sampai
+// cover.to, menimpa frame segmen di bawahnya (hook narasi tetap jalan).
+async function overlayCover() {
+  if (!cfg.cover) return;
+  const a = Math.max(from, cfg.cover.from), b = Math.min(to, cfg.cover.to);
+  if (b < a) return;
+  const coverPath = path.join(root, cfg.cover.asset);
+  if (!fs.existsSync(coverPath)) { console.error('cover tidak ada: ' + coverPath); process.exit(1); }
+  const { createCanvas, loadImage } = require('@napi-rs/canvas');
+  const cover = await loadImage(fs.readFileSync(coverPath));
+  const W = 1080, H = 1920;
+  const hold = cfg.cover.holdTo; // frame terakhir cover opacity penuh
+  for (let f = a; f <= b; f++) {
+    const base = await loadImage(fs.readFileSync(path.join(framesDir, frameName(f))));
+    const canvas = createCanvas(W, H);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(base, 0, 0, W, H);
+    const u = f <= hold ? 0 : (f - hold) / Math.max(1, cfg.cover.to - hold);
+    const ease = u * u * (3 - 2 * u);
+    const scale = 1 + 0.12 * ease;
+    ctx.globalAlpha = 1 - ease;
+    const w = W * scale, h = H * scale;
+    ctx.drawImage(cover, (W - w) / 2, (H - h) / 2, w, h);
+    ctx.globalAlpha = 1;
+    fs.writeFileSync(path.join(framesDir, frameName(f)),
+      canvas.toBuffer('image/jpeg', 95));
+  }
+  lap(`overlay cover frame ${a}-${b} selesai`);
 }
-if (missing.length) { console.error('frame hilang:', missing.slice(0, 20)); process.exit(1); }
-lap(`OK chunk ${from}-${to} lengkap (${to - from + 1} frame) di ${framesDir}`);
+
+overlayCover().then(() => {
+  // --- Verifikasi kelengkapan chunk ini ---
+  const missing = [];
+  for (let i = from; i <= to; i++) {
+    if (!fs.existsSync(path.join(framesDir, frameName(i)))) missing.push(i);
+  }
+  if (missing.length) { console.error('frame hilang:', missing.slice(0, 20)); process.exit(1); }
+  lap(`OK chunk ${from}-${to} lengkap (${to - from + 1} frame) di ${framesDir}`);
+}).catch(e => { console.error(e); process.exit(1); });

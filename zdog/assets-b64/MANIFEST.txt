@@ -1,4 +1,4 @@
-audio-struk.m4a zdog/assets/audio-final.m4a
-font-struk.ttf zdog/assets/Poppins-Bold.ttf
-film-struk.tar.gz build-assets/film25d.tar.gz
-cover-struk.jpg zdog/assets/cover.jpg
+audio-kipas.m4a zdog/assets/audio-final.m4a
+font-kipas.ttf zdog/assets/Poppins-Bold.ttf
+film-kipas.tar.gz build-assets/film25d.tar.gz
+cover-kipas.jpg zdog/assets/cover.jpg

@@ -1,45 +1,45 @@
 {
- "duration": 15.394,
+ "duration": 15.324,
  "segments": [
   {
    "i": 1,
    "start": 0.15,
-   "end": 3.781,
-   "text": "Struk belanja sebulan, tulisannya hilang. Padahal itu bukti bayarmu.",
-   "label": "STRUK KOK PUDAR?",
-   "caption": "Struk sebulan,\ntulisannya hilang"
+   "end": 3.351,
+   "text": "Baru buka aplikasi, kipasnya kayak pesawat mau lepas landas.",
+   "label": "KIPAS KAYAK PESAWAT?",
+   "caption": "Baru buka aplikasi,\nkipasnya berisik"
   },
   {
    "i": 2,
-   "start": 3.861,
-   "end": 7.789,
-   "text": "Printer ini tanpa tinta. Kepalanya memanaskan kertas khusus sampai menghitam.",
-   "label": "KEPALA PEMANAS",
-   "caption": "Printer tanpa tinta,\nkertas dipanaskan"
+   "start": 3.431,
+   "end": 5.936,
+   "text": "Heat pipe membawa panas prosesor ke sirip heatsink.",
+   "label": "HEAT PIPE",
+   "caption": "Panas prosesor\nke sirip heatsink"
   },
   {
    "i": 3,
-   "start": 7.869,
-   "end": 10.719,
-   "text": "Di dalam ada gulungan, roller, chip panasnya.",
-   "label": "ISI PRINTER",
-   "caption": "Gulungan, roller,\nchip panasnya"
+   "start": 6.016,
+   "end": 8.685,
+   "text": "Kipas membuangnya keluar. Makin panas, makin kencang.",
+   "label": "KIPAS MEMBUANG PANAS",
+   "caption": "Makin panas,\nmakin kencang"
   },
   {
    "i": 4,
-   "start": 10.799,
-   "end": 12.909,
-   "text": "Kena panas, gesekan dompet, pudar.",
-   "label": "KENA PANAS, PUDAR",
-   "caption": "Kena panas,\ngesekan dompet"
+   "start": 8.765,
+   "end": 11.777,
+   "text": "Debu menyumbat sirip, panas terjebak, kipas kerja rodi.",
+   "label": "DEBU MENYUMBAT",
+   "caption": "Panas terjebak,\nkipas kerja rodi"
   },
   {
    "i": 5,
-   "start": 12.989,
-   "end": 15.094,
-   "text": "Struk penting, foto dulu. Pernah hilang?",
-   "label": "FOTO DULU!",
-   "caption": "Struk penting,\nfoto dulu"
+   "start": 11.857,
+   "end": 15.024,
+   "text": "Bersihkan ventilasi, jangan di kasur. Punyamu berisik juga?",
+   "label": "BERSIHKAN VENTILASI",
+   "caption": "Jangan di kasur,\npunyamu berisik?"
   }
  ]
 }

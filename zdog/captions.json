@@ -1,84 +1,50 @@
 {
- "duration": 70.432,
+ "duration": 17.929,
  "segments": [
   {
    "i": 1,
-   "start": 29.59,
-   "end": 32.07,
-   "label": "BUKAN HP-NYA!",
-   "caption": "Kita baru sadar, yang kita pegang\nbukan HP"
-  },
-  {
-   "i": 2,
-   "start": 32.07,
-   "end": 33.52,
-   "label": "INTERNETNYA MATI",
-   "caption": "Yang kita pegang\nitu internetnya"
-  },
-  {
-   "i": 3,
-   "start": 33.52,
-   "end": 36.11,
-   "label": "HP JADI KALKULATOR",
-   "caption": "Tanpa dia, HP canggih berubah\njadi kalkulator mahal"
-  },
-  {
-   "i": 4,
-   "start": 36.11,
-   "end": 38.75,
-   "label": "MASIH ADA YANG HIDUP",
-   "caption": "Tapi ada yang masih hidup,\ntelepon biasa masih bisa"
-  },
-  {
-   "i": 5,
-   "start": 38.75,
-   "end": 40.77,
-   "label": "SMS + RADIO HIDUP",
-   "caption": "SMS masih masuk,\nradio masih bunyi"
+   "start": 8.477,
+   "end": 11.501,
+   "label": "TELEPON, SMS, TUNAI HIDUP",
+   "caption": "Yang tersisa cuma telepon,\nSMS, dan uang tunai"
   }
  ],
  "narration": [
   {
    "i": 1,
-   "start": 0.12,
-   "end": 10.002,
-   "text": "Apa jadinya kalau internet Indonesia mati satu hari? Jam tujuh pagi, HP-ku masih santai. Cuma sinyalnya kosong. Kupikir HP-ku yang rusak, ternyata HP tetangga, HP satpam, semua sama. Mati."
+   "start": 0.07,
+   "end": 2.793,
+   "text": "Apa jadinya kalau internet Indonesia mati satu hari?"
   },
   {
    "i": 2,
-   "start": 10.082,
-   "end": 22.775,
-   "text": "Jam sembilan, kekacauan mulai terasa. Di warung, orang antre mau bayar, QRIS-nya muter terus tidak jalan. Dompetku isinya kartu semua, uang tunai cuma receh parkir. Di jalan, ojek online hilang dari peta. Yang biasanya lima menit sampai, sekarang tidak ada yang bisa dipesan."
+   "start": 2.933,
+   "end": 5.647,
+   "text": "QRIS tidak jalan, ojek online hilang dari peta."
   },
   {
    "i": 3,
-   "start": 22.855,
-   "end": 36.026,
-   "text": "Siang hari, kantor ikut lumpuh. Chat kerja tidak terkirim, file nyangkut, rapat online bubar. Aplikasi bank tersendat, transfer tertahan. Kita baru sadar, selama ini yang kita pegang bukan HP. Yang kita pegang itu internetnya. Tanpa dia, HP canggih berubah jadi kalkulator mahal."
+   "start": 5.787,
+   "end": 8.337,
+   "text": "Chat kerja nyangkut. Aplikasi bank ikut tersendat."
   },
   {
    "i": 4,
-   "start": 36.106,
-   "end": 44.377,
-   "text": "Tapi ada yang masih hidup. Telepon biasa masih bisa. SMS masih masuk. Radio masih bunyi. Dan uang tunai di laci, yang selama ini kita remehkan, tiba-tiba jadi raja."
+   "start": 8.477,
+   "end": 11.361,
+   "text": "Yang tersisa cuma telepon, SMS, dan uang tunai."
   },
   {
    "i": 5,
-   "start": 44.457,
-   "end": 55.692,
-   "text": "Malamnya internet nyala lagi. Semua orang langsung menunduk ke HP masing-masing, seperti tidak terjadi apa-apa. Padahal pelajarannya jelas: simpan uang tunai kecil, catat alamat penting di luar HP, dan jangan taruh semua hidupmu di satu sinyal."
+   "start": 11.501,
+   "end": 14.148,
+   "text": "Simpan uang kecil dan alamat penting di luar HP."
   },
   {
    "i": 6,
-   "start": 55.772,
-   "end": 67.092,
-   "text": "Sore itu antrean di ATM mengular, orang saling bertanya kabar lewat mulut, bukan grup chat. Anehnya, tetangga yang tidak pernah ngobrol jadi ngobrol. Internet mati memang bikin susah, tapi juga mengingatkan kita masih bisa hidup tanpa layar sebentar."
-  },
-  {
-   "i": 7,
-   "start": 67.172,
-   "end": 70.082,
-   "text": "Kalau besok internet mati beneran, kamu kuat berapa jam?"
+   "start": 14.288,
+   "end": 17.379,
+   "text": "Kamu kuat berapa jam? Besok pagi sinyal kosong, kamu panik tidak?"
   }
  ]
 }

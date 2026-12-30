@@ -1,4 +1,4 @@
-// Zdog menara sinyal + router terurai — segmen tengah internet-mati. Frame global 888..1222.
+// Zdog menara sinyal + router terurai — segmen singkat internet-mati versi FB 18 dtk. Frame global 254..344.
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const W = 1080, H = 1920, FPS = 30;
@@ -111,27 +111,27 @@ const ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 const easeOutBack = v => { v = clamp01(v); const c = 1.35; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
 const easeInOut = v => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
 const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.12) || SEGS[SEGS.length - 1];
-const ACTIVE = { 1: 'routerAtas', 2: 'gelombang', 3: 'pcb', 4: 'routerBawah', 5: 'antena' };
+const ACTIVE = { 1: 'gelombang' };
 const ORDER = ['antena', 'gelombang', 'routerAtas', 'pcb', 'routerBawah', 'kaki'];
-const T_IN = 888 / 30, T_OUT = 1223 / 30, T_EXP = SEGS[1].start + 0.35, T_RE = 40.0;
+const T_IN = 254 / 30, T_OUT = 345 / 30, T_EXP = SEGS[0].start + 0.3, T_RE = SEGS[0].end - 0.85;
 function partExplode(t, name) {
   const idx = ORDER.indexOf(name);
-  if (idx < 0) return ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
+  if (idx < 0) return ease((t - T_EXP) / 0.7) * (1 - ease((t - T_RE) / 0.6));
   const dOut = idx * 0.08, dIn = (ORDER.length - 1 - idx) * 0.05;
   if (t < T_EXP + dOut) return 0;
-  if (t < T_EXP + 0.95 + dOut) return easeOutBack((t - T_EXP - dOut) / 0.95);
+  if (t < T_EXP + 0.7 + dOut) return easeOutBack((t - T_EXP - dOut) / 0.7);
   if (t < T_RE + dIn) return 1;
-  if (t < T_RE + 0.72 + dIn) return 1 - easeInOut((t - T_RE - dIn) / 0.72);
+  if (t < T_RE + 0.6 + dIn) return 1 - easeInOut((t - T_RE - dIn) / 0.6);
   return 0;
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function drawFrame(t) {
   const seg = segAt(t), activeName = ACTIVE[seg.i];
-  const e = ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
+  const e = ease((t - T_EXP) / 0.7) * (1 - ease((t - T_RE) / 0.6));
   const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.12 - t) / 0.4) : 0;
-  // zoom masuk pelan sepanjang segmen: skala 0.87 -> 0.95 (+9,2%)
+  // zoom masuk pelan sepanjang segmen singkat: skala 0.84 -> 0.90 (+7,1%)
   const zu = clamp01((t - T_IN) / (T_OUT - T_IN));
-  const scale = 0.82 + 0.075 * (zu * zu * (3 - 2 * zu));
+  const scale = 0.84 + 0.06 * (zu * zu * (3 - 2 * zu));
   obj.scale = { x: scale, y: scale, z: 1 };
   obj.rotate.y = Math.sin(t * 0.45) * 0.09 * (1 - e * 0.55) + e * 0.03;
   obj.rotate.x = -0.05 + Math.sin(t * 0.35) * 0.018;
@@ -150,7 +150,7 @@ function drawFrame(t) {
   const setVis = (anc, v) => { (anc.children || []).forEach(c => { if ('visible' in c) c.visible = v; setVis(c, v); }); };
   setVis(parts.pcb.anchor, partExplode(t, 'pcb') > 0.12);
   if (basePlate) setVis(basePlate, e < 0.45);
-  if (silang) setVis(silang, seg.i >= 2);
+  if (silang) setVis(silang, seg.i >= 1);
   if (chipRouter) chipRouter.color = seg.i === 3 && Math.sin(t * 8) > 0 ? '#4a3a2b' : '#14141f';
   if (ledRouter) ledRouter.color = Math.sin(t * 6) > 0 ? '#ff3b30' : '#7a1e1e';
   if (lampuMenara) lampuMenara.color = seg.i >= 4 && Math.sin(t * 5) > 0 ? '#39ff6a' : '#ff3b30';
@@ -202,8 +202,8 @@ function drawFrame(t) {
     g.restore();
   }
   // overlay telepon + SMS + radio hidup (seg 4-5)
-  if (seg.i >= 4) {
-    const a = ease((t - SEGS[3].start) / 0.35);
+  if (seg.i >= 1) {
+    const a = ease((t - SEGS[0].start) / 0.35);
     g.save(); g.globalAlpha = a; g.translate(206, 1338); g.rotate(0.04);
     g.fillStyle = '#123a2a'; roundRect(g, -150, -110, 300, 220, 24); g.fill();
     g.strokeStyle = '#39ff6a'; g.lineWidth = 7; roundRect(g, -150, -110, 300, 220, 24); g.stroke();
@@ -213,14 +213,13 @@ function drawFrame(t) {
     g.fillText('MASIH BISA', 0, 86);
     g.restore();
     g.save(); g.globalAlpha = a; g.translate(862, 1346); g.rotate(-0.04);
-    g.fillStyle = '#b5452f'; roundRect(g, -158, -92, 316, 184, 22); g.fill();
+    g.fillStyle = '#123a2a'; roundRect(g, -158, -92, 316, 184, 22); g.fill();
     g.strokeStyle = '#ffd23a'; g.lineWidth = 7; roundRect(g, -158, -92, 316, 184, 22); g.stroke();
-    g.fillStyle = '#3a2a20'; g.beginPath(); g.arc(-78, 0, 52, 0, TAU); g.fill();
-    g.fillStyle = '#e8d8b8'; g.beginPath(); g.arc(72, -22, 34, 0, TAU); g.fill();
-    g.strokeStyle = '#d8e2ee'; g.lineWidth = 9; g.beginPath();
-    g.moveTo(118, -78); g.lineTo(196, -208); g.stroke();
-    g.fillStyle = '#ffffff'; g.font = '700 42px Poppins, sans-serif'; g.textAlign = 'center';
-    g.fillText('RADIO', 58, 66);
+    g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(-78, 0, 52, 0, TAU); g.fill();
+    g.fillStyle = '#7a4a08'; g.font = '700 54px Poppins, sans-serif'; g.textAlign = 'center';
+    g.fillText('Rp', -78, 20);
+    g.fillStyle = '#ffffff'; g.font = '700 42px Poppins, sans-serif';
+    g.fillText('UANG', 72, -8); g.fillText('TUNAI', 72, 48);
     g.restore();
   }
   // label pill
@@ -232,7 +231,7 @@ function drawFrame(t) {
   g.font = '700 54px Poppins, sans-serif';
   const lw = g.measureText(label).width + 84;
   g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, -lw / 2, -42, lw, 96, 48); g.fill();
-  g.fillStyle = seg.i >= 4 ? '#37b67a' : '#ff5a5a'; roundRect(g, -lw / 2, -48, lw, 96, 48); g.fill();
+  g.fillStyle = '#37b67a'; roundRect(g, -lw / 2, -48, lw, 96, 48); g.fill();
   g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(label, 0, 4); g.restore();
   // subtitle frameless
@@ -263,7 +262,7 @@ if (opt('--at') !== null) {
   console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
-  const from = parseInt(opt('--from') || '888'), to = parseInt(opt('--to') || '1222');
+  const from = parseInt(opt('--from') || '254'), to = parseInt(opt('--to') || '344');
   const format = opt('--format') || 'jpg', quality = parseInt(opt('--quality') || '95', 10);
   const ext = format === 'png' ? '.png' : '.jpg';
   for (let f = from; f <= to; f++) {

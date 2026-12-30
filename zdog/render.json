@@ -1,1 +1,37 @@
-{"audio": "zdog/assets/audio-final.m4a", "chunks": 16, "duration": 66.49, "fps": 30, "output": "kombinasi-25d-zdog-flashdisk-storytelling.mp4", "releaseNotes": "Preview Tech storytelling uji riset: hati hati flashdisk nemu di jalan!! Hook Jangan colok flashdisk ini! bersamaan cover, cerita KAMU nemu flashdisk label GAJI KARYAWAN di parkiran, teman nyeletuk, laptop bergerak sendiri, Zdog flashdisk terurai di twist chip menyamar jadi keyboard, eskalasi, cabut + tim IT, payoff, colok atau buang? 1080x1920, 30fps, yuv420p, 66,5 detik. Preview saja, belum bank/upload/jadwal. #tahukahkamu #keamananhp #flashdisk #teknologi #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.", "releaseTitle": "Tech kombinasi 2.5D + Zdog flashdisk storytelling preview", "segments": [{"from": 0, "to": 718, "type": "film25d", "weight": 40}, {"from": 719, "script": "zdog/zdog-flashdisk.js", "to": 1094, "type": "zdog", "weight": 1}, {"from": 1095, "to": 1994, "type": "film25d", "weight": 40}], "totalFrames": 1995, "cover": {"asset": "zdog/assets/cover.jpg", "from": 0, "holdTo": 14, "to": 26}}
+{
+ "audio": "zdog/assets/audio-final.m4a",
+ "chunks": 16,
+ "duration": 66.49,
+ "fps": 30,
+ "output": "kombinasi-25d-zdog-flashdisk-storytelling-kamera-lembut.mp4",
+ "releaseNotes": "Preview Tech storytelling uji riset: hati hati flashdisk nemu di jalan!! Hook Jangan colok flashdisk ini! bersamaan cover, cerita KAMU nemu flashdisk label GAJI KARYAWAN di parkiran, teman nyeletuk, laptop bergerak sendiri, Zdog flashdisk terurai di twist chip menyamar jadi keyboard, eskalasi, cabut + tim IT, payoff, colok atau buang? 1080x1920, 30fps, yuv420p, 66,5 detik. Revisi kamera lembut: zoom in-out kencang dihilangkan, slow push-in +-4% per adegan, transisi cover fade saja. Script/voice/cover/hook/timing sama dengan zdog-21. Preview saja, belum bank/upload/jadwal. #tahukahkamu #keamananhp #flashdisk #teknologi #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
+ "releaseTitle": "Tech kombinasi 2.5D + Zdog flashdisk storytelling kamera lembut preview",
+ "segments": [
+  {
+   "from": 0,
+   "to": 718,
+   "type": "film25d",
+   "weight": 40
+  },
+  {
+   "from": 719,
+   "script": "zdog/zdog-flashdisk.js",
+   "to": 1094,
+   "type": "zdog",
+   "weight": 1
+  },
+  {
+   "from": 1095,
+   "to": 1994,
+   "type": "film25d",
+   "weight": 40
+  }
+ ],
+ "totalFrames": 1995,
+ "cover": {
+  "asset": "zdog/assets/cover.jpg",
+  "from": 0,
+  "holdTo": 14,
+  "to": 26
+ }
+}

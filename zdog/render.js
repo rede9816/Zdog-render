@@ -94,7 +94,7 @@ for (const s of parts.filter(x => x.type === 'zdog')) {
 }
 
 // --- Overlay cover (opsional, dari render.json: cover) ---
-// Cover tampil penuh dari frame cover.from, lalu zoom+fade keluar sampai
+// Cover tampil penuh dari frame cover.from, lalu fade lembut keluar sampai
 // cover.to, menimpa frame segmen di bawahnya (hook narasi tetap jalan).
 async function overlayCover() {
   if (!cfg.cover) return;
@@ -113,7 +113,7 @@ async function overlayCover() {
     ctx.drawImage(base, 0, 0, W, H);
     const u = f <= hold ? 0 : (f - hold) / Math.max(1, cfg.cover.to - hold);
     const ease = u * u * (3 - 2 * u);
-    const scale = 1 + 0.12 * ease;
+    const scale = 1 + 0.02 * ease; // fade lembut, zoom transisi sangat kecil
     ctx.globalAlpha = 1 - ease;
     const w = W * scale, h = H * scale;
     ctx.drawImage(cover, (W - w) / 2, (H - h) / 2, w, h);

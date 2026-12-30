@@ -108,17 +108,16 @@ function drawFrame(t) {
   const seg = segAt(t), activeName = ACTIVE[seg.i];
   const e = ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
   const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.12 - t) / 0.4) : 0;
-  const zoomIn = 0.84 + 0.16 * ease((t - T_IN) / 0.5);
-  const zoomOut = 1 - 0.12 * ease((t - (T_OUT - 0.3)) / 0.3);
-  const scale = zoomIn * zoomOut * 0.92;
+  // kamera lembut: skala objek konstan, tanpa zoom masuk/keluar
+  const scale = 0.92;
   obj.scale = { x: scale, y: scale, z: 1 };
-  obj.rotate.y = Math.sin(t * 0.85) * 0.15 * (1 - e * 0.55) + e * 0.05;
-  obj.rotate.x = -0.05 + Math.sin(t * 0.6) * 0.03;
-  obj.rotate.z = Math.sin(t * 0.9) * 0.013;
-  obj.translate.y = 30 + (Math.sin(t * 1.5) * 7 + Math.sin(t * 2.4 + 1) * 3) * (1 - e * 0.4);
+  obj.rotate.y = Math.sin(t * 0.45) * 0.09 * (1 - e * 0.55) + e * 0.03;
+  obj.rotate.x = -0.05 + Math.sin(t * 0.35) * 0.018;
+  obj.rotate.z = Math.sin(t * 0.5) * 0.007;
+  obj.translate.y = 30 + (Math.sin(t * 0.8) * 4 + Math.sin(t * 1.3 + 1) * 2) * (1 - e * 0.4);
   for (const [name, P] of Object.entries(parts)) {
     const pe = partExplode(t, name), isActive = name === activeName;
-    const pulse = 1 + (isActive ? w * (0.06 + Math.sin(t * 5.2) * 0.018) : 0);
+    const pulse = 1 + (isActive ? w * (0.025 + Math.sin(t * 2.6) * 0.008) : 0);
     P.anchor.scale = { x: pulse, y: pulse, z: 1 };
     const idle = pe > 0.98 && pe < 1.02 && name !== 'base' ? Math.sin(t * 1.7 + ORDER.indexOf(name) * 1.15) * 4 * e : 0;
     P.anchor.translate.y = P.assembledY + (P.explodedY - P.assembledY) * pe + idle;
@@ -224,7 +223,7 @@ function drawFrame(t) {
   const pop = easeOutBack((t - seg.start) / 0.38);
   const fade = clamp01((t - seg.start) / 0.22) * clamp01((seg.end + 0.12 - t) / 0.22);
   g.save(); g.globalAlpha = Math.max(0, Math.min(1, fade));
-  g.translate(W / 2, 238); g.scale(0.82 + 0.18 * pop, 0.82 + 0.18 * pop);
+  g.translate(W / 2, 238); g.scale(0.94 + 0.06 * pop, 0.94 + 0.06 * pop);
   g.font = '700 54px Poppins, sans-serif';
   const lw = g.measureText(label).width + 84;
   g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, -lw / 2, -42, lw, 96, 48); g.fill();

@@ -1,45 +1,45 @@
 {
- "duration": 14.57,
+ "duration": 18.251,
  "segments": [
   {
    "i": 1,
    "start": 0.15,
-   "end": 3.501,
-   "text": "LED murah sebulan sudah mati, padahal jarang chip-nya yang rusak.",
-   "label": "LAMPU CEPAT MATI?",
-   "caption": "Sebulan sudah mati,\njarang chip-nya rusak"
+   "end": 3.49,
+   "text": "Laptop lama ganti SSD, bootingnya ngebut banget. Kok bisa?",
+   "label": "SSD KOK NGEBUT?",
+   "caption": "Laptop lama ganti SSD,\nbootingnya ngebut banget"
   },
   {
    "i": 2,
-   "start": 3.581,
-   "end": 6.654,
-   "text": "Di dalamnya ada driver pengatur arus, di yang murah ini dipangkas.",
-   "label": "DRIVER DIPANGKAS",
-   "caption": "Driver pengatur arus,\nini yang dipangkas"
+   "start": 3.57,
+   "end": 7.079,
+   "text": "Harddisk nyimpan data di piringan berputar, jarumnya pindah-pindah.",
+   "label": "PIRINGAN BERPUTAR",
+   "caption": "Harddisk: piringan berputar,\njarumnya pindah-pindah"
   },
   {
    "i": 3,
-   "start": 6.734,
-   "end": 9.538,
-   "text": "Arus naik-turun, panas terjebak, driver menyerah duluan.",
-   "label": "PANAS TERJEBAK",
-   "caption": "Arus naik-turun,\ndriver menyerah"
+   "start": 7.159,
+   "end": 10.741,
+   "text": "SSD isinya chip NAND, tanpa bagian bergerak, data langsung diakses.",
+   "label": "CHIP NAND",
+   "caption": "SSD isinya chip NAND,\ntanpa bagian bergerak"
   },
   {
    "i": 4,
-   "start": 9.618,
-   "end": 12.054,
-   "text": "Akhirnya beli lagi, beli lagi, murahnya cuma di awal.",
-   "label": "BELI LAGI, BELI LAGI",
-   "caption": "Murahnya\ncuma di awal"
+   "start": 10.821,
+   "end": 14.026,
+   "text": "Controller kecil ini ngatur semuanya, makanya aplikasi instan.",
+   "label": "CONTROLLER",
+   "caption": "Controller ngatur semuanya,\naplikasi jadi instan"
   },
   {
    "i": 5,
-   "start": 12.134,
-   "end": 14.27,
-   "text": "Pilih garansi yang jelas, lampumu awet berapa lama?",
-   "label": "PILIH GARANSI JELAS",
-   "caption": "Lampumu awet\nberapa lama?"
+   "start": 14.106,
+   "end": 17.951,
+   "text": "Upgrade paling kerasa buat laptop lemot. Punyamu masih harddisk atau sudah SSD?",
+   "label": "MASIH HARDDISK?",
+   "caption": "Punyamu masih harddisk\natau sudah SSD?"
   }
  ]
 }

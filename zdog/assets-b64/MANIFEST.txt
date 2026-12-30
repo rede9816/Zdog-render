@@ -1,4 +1,4 @@
-audio-lampu.m4a zdog/assets/audio-final.m4a
-font-lampu.ttf zdog/assets/Poppins-Bold.ttf
-film-lampu.tar.gz build-assets/film25d.tar.gz
-cover-lampu.jpg zdog/assets/cover.jpg
+audio-ssd.m4a zdog/assets/audio-final.m4a
+font-ssd.ttf zdog/assets/Poppins-Bold.ttf
+film-ssd.tar.gz build-assets/film25d.tar.gz
+cover-ssd.jpg zdog/assets/cover.jpg

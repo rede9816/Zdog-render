@@ -1,45 +1,53 @@
 {
- "duration": 18.251,
+ "duration": 19.47,
  "segments": [
   {
    "i": 1,
-   "start": 0.15,
-   "end": 3.49,
-   "text": "Laptop lama ganti SSD, bootingnya ngebut banget. Kok bisa?",
-   "label": "SSD KOK NGEBUT?",
-   "caption": "Laptop lama ganti SSD,\nbootingnya ngebut banget"
+   "start": 0.12,
+   "end": 4.04,
+   "text": "Flashdisk ini sengaja ditinggal. Labelnya gaji karyawan, biar kamu penasaran.",
+   "label": "JANGAN COLOK!",
+   "caption": "Flashdisk ini sengaja ditinggal,\nlabelnya gaji karyawan"
   },
   {
    "i": 2,
-   "start": 3.57,
-   "end": 7.079,
-   "text": "Harddisk nyimpan data di piringan berputar, jarumnya pindah-pindah.",
-   "label": "PIRINGAN BERPUTAR",
-   "caption": "Harddisk: piringan berputar,\njarumnya pindah-pindah"
+   "start": 4.12,
+   "end": 6.61,
+   "text": "Sekali dicolok, isinya belum tentu file.",
+   "label": "ISINYA BELUM TENTU FILE",
+   "caption": "Sekali dicolok,\nisinya belum tentu file"
   },
   {
    "i": 3,
-   "start": 7.159,
-   "end": 10.741,
-   "text": "SSD isinya chip NAND, tanpa bagian bergerak, data langsung diakses.",
-   "label": "CHIP NAND",
-   "caption": "SSD isinya chip NAND,\ntanpa bagian bergerak"
+   "start": 6.69,
+   "end": 10.52,
+   "text": "Ada yang menyamar jadi keyboard, lalu mengetik perintah sendiri dalam hitungan detik.",
+   "label": "MENYAMAR JADI KEYBOARD",
+   "caption": "Mengetik perintah sendiri\ndalam hitungan detik"
   },
   {
    "i": 4,
-   "start": 10.821,
-   "end": 14.026,
-   "text": "Controller kecil ini ngatur semuanya, makanya aplikasi instan.",
-   "label": "CONTROLLER",
-   "caption": "Controller ngatur semuanya,\naplikasi jadi instan"
+   "start": 10.6,
+   "end": 13.04,
+   "text": "Ada juga file jebakan yang menunggu kamu klik.",
+   "label": "FILE JEBAKAN",
+   "caption": "Ada file jebakan\nmenunggu kamu klik"
   },
   {
    "i": 5,
-   "start": 14.106,
-   "end": 17.951,
-   "text": "Upgrade paling kerasa buat laptop lemot. Punyamu masih harddisk atau sudah SSD?",
-   "label": "MASIH HARDDISK?",
-   "caption": "Punyamu masih harddisk\natau sudah SSD?"
+   "start": 13.12,
+   "end": 16.72,
+   "text": "Jadi jangan colok ke laptop pribadi. Serahkan ke satpam atau IT.",
+   "label": "SERAHKAN KE SATPAM / IT",
+   "caption": "Jangan colok laptop pribadi,\nserahkan ke satpam atau IT"
+  },
+  {
+   "i": 6,
+   "start": 16.8,
+   "end": 19.17,
+   "text": "Kamu bakal colok, atau langsung buang?",
+   "label": "COLOK ATAU BUANG?",
+   "caption": "Kamu bakal colok,\natau langsung buang?"
   }
  ]
 }

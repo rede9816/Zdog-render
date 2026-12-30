@@ -113,7 +113,9 @@ async function overlayCover() {
     ctx.drawImage(base, 0, 0, W, H);
     const u = f <= hold ? 0 : (f - hold) / Math.max(1, cfg.cover.to - hold);
     const ease = u * u * (3 - 2 * u);
-    const scale = 1 + 0.02 * ease; // fade lembut, zoom transisi sangat kecil
+    // zoom masuk halus +-6,5% selama cover tampil, lalu fade keluar
+    const zu = Math.min(1, Math.max(0, (f - cfg.cover.from) / Math.max(1, cfg.cover.to - cfg.cover.from)));
+    const scale = 1 + 0.065 * (zu * zu * (3 - 2 * zu));
     ctx.globalAlpha = 1 - ease;
     const w = W * scale, h = H * scale;
     ctx.drawImage(cover, (W - w) / 2, (H - h) / 2, w, h);

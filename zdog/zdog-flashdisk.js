@@ -108,8 +108,10 @@ function drawFrame(t) {
   const seg = segAt(t), activeName = ACTIVE[seg.i];
   const e = ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
   const w = activeName ? ease((t - seg.start) / 0.4) * ease((seg.end + 0.12 - t) / 0.4) : 0;
-  // kamera lembut: skala objek konstan, tanpa zoom masuk/keluar
-  const scale = 0.92;
+  // zoom masuk sangat pelan sepanjang segmen twist: skala 0.87 -> 0.95
+  // (+9,2% dalam +-12,5 detik, <1%/detik, easing halus dua ujung)
+  const zu = clamp01((t - T_IN) / (T_OUT - T_IN));
+  const scale = 0.87 + 0.08 * (zu * zu * (3 - 2 * zu));
   obj.scale = { x: scale, y: scale, z: 1 };
   obj.rotate.y = Math.sin(t * 0.45) * 0.09 * (1 - e * 0.55) + e * 0.03;
   obj.rotate.x = -0.05 + Math.sin(t * 0.35) * 0.018;

@@ -1,77 +1,84 @@
 {
- "duration": 66.49,
+ "duration": 70.432,
  "segments": [
   {
    "i": 1,
-   "start": 23.96,
-   "end": 26.58,
-   "label": "BUKAN FLASHDISK!",
-   "caption": "Ternyata flashdisk itu\nbukan flashdisk"
+   "start": 29.59,
+   "end": 32.07,
+   "label": "BUKAN HP-NYA!",
+   "caption": "Kita baru sadar, yang kita pegang\nbukan HP"
   },
   {
    "i": 2,
-   "start": 26.58,
-   "end": 29.71,
-   "label": "MENYAMAR JADI KEYBOARD",
-   "caption": "Chip di dalamnya menyamar\njadi keyboard"
+   "start": 32.07,
+   "end": 33.52,
+   "label": "INTERNETNYA MATI",
+   "caption": "Yang kita pegang\nitu internetnya"
   },
   {
    "i": 3,
-   "start": 29.79,
-   "end": 32.87,
-   "label": "MENGETIK SENDIRI!",
-   "caption": "Dalam hitungan detik,\ndia mengunduh program jahat"
+   "start": 33.52,
+   "end": 36.11,
+   "label": "HP JADI KALKULATOR",
+   "caption": "Tanpa dia, HP canggih berubah\njadi kalkulator mahal"
   },
   {
    "i": 4,
-   "start": 32.87,
-   "end": 36.5,
-   "label": "LOGIN BISA DIINTIP",
-   "caption": "File kerja dan sesi login\nsemua bisa diintip"
+   "start": 36.11,
+   "end": 38.75,
+   "label": "MASIH ADA YANG HIDUP",
+   "caption": "Tapi ada yang masih hidup,\ntelepon biasa masih bisa"
+  },
+  {
+   "i": 5,
+   "start": 38.75,
+   "end": 40.77,
+   "label": "SMS + RADIO HIDUP",
+   "caption": "SMS masih masuk,\nradio masih bunyi"
   }
  ],
  "narration": [
   {
    "i": 1,
    "start": 0.12,
-   "end": 4.77,
-   "text": "Jangan colok flashdisk ini! Laptopku bergerak sendiri, padahal tanganku tidak menyentuh apa-apa."
+   "end": 10.002,
+   "text": "Apa jadinya kalau internet Indonesia mati satu hari? Jam tujuh pagi, HP-ku masih santai. Cuma sinyalnya kosong. Kupikir HP-ku yang rusak, ternyata HP tetangga, HP satpam, semua sama. Mati."
   },
   {
    "i": 2,
-   "start": 4.85,
-   "end": 15.17,
-   "text": "Semua gara-gara flashdisk yang kutemu di parkiran pagi itu. Labelnya gaji karyawan. Temanku nyeletuk, colok aja, siapa tahu isinya penting. Jujur, aku juga penasaran. Dan di situlah jebakannya bekerja."
+   "start": 10.082,
+   "end": 22.775,
+   "text": "Jam sembilan, kekacauan mulai terasa. Di warung, orang antre mau bayar, QRIS-nya muter terus tidak jalan. Dompetku isinya kartu semua, uang tunai cuma receh parkir. Di jalan, ojek online hilang dari peta. Yang biasanya lima menit sampai, sekarang tidak ada yang bisa dipesan."
   },
   {
    "i": 3,
-   "start": 15.25,
-   "end": 29.71,
-   "text": "Begitu kucolok, tidak ada folder gaji yang terbuka. Yang muncul malah jendela perintah hitam. Kursor bergerak sendiri, mengetik cepat seperti ada orang tak terlihat di sebelahku. Ternyata flashdisk itu bukan flashdisk. Di dalamnya ada chip yang menyamar jadi keyboard, dan laptopku percaya begitu saja."
+   "start": 22.855,
+   "end": 36.026,
+   "text": "Siang hari, kantor ikut lumpuh. Chat kerja tidak terkirim, file nyangkut, rapat online bubar. Aplikasi bank tersendat, transfer tertahan. Kita baru sadar, selama ini yang kita pegang bukan HP. Yang kita pegang itu internetnya. Tanpa dia, HP canggih berubah jadi kalkulator mahal."
   },
   {
    "i": 4,
-   "start": 29.79,
-   "end": 41.34,
-   "text": "Dalam hitungan detik, dia mengunduh program jahat dan mematikan perlindungan. Aku cuma bengong. File kerja, sesi login yang masih terbuka, semua bisa diintip. Dan yang paling ngeri, sesudah itu dia bisa masuk lagi kapan pun, tanpa flashdisk itu."
+   "start": 36.106,
+   "end": 44.377,
+   "text": "Tapi ada yang masih hidup. Telepon biasa masih bisa. SMS masih masuk. Radio masih bunyi. Dan uang tunai di laci, yang selama ini kita remehkan, tiba-tiba jadi raja."
   },
   {
    "i": 5,
-   "start": 41.42,
-   "end": 50.59,
-   "text": "Untung aku cepat cabut dan matikan internet. Kubawa ke tim IT. Kata mereka, flashdisk murah begini memang sengaja disebar, kadang belasan sekaligus, menunggu orang penasaran seperti aku."
+   "start": 44.457,
+   "end": 55.692,
+   "text": "Malamnya internet nyala lagi. Semua orang langsung menunduk ke HP masing-masing, seperti tidak terjadi apa-apa. Padahal pelajarannya jelas: simpan uang tunai kecil, catat alamat penting di luar HP, dan jangan taruh semua hidupmu di satu sinyal."
   },
   {
    "i": 6,
-   "start": 50.67,
-   "end": 60.6,
-   "text": "Jadi kalau kamu nemu, jangan colok ke laptop pribadi. Serahkan ke satpam atau IT. Sudah terlanjur? Cabut, putuskan internet, jangan login bank, pindai laptopmu, ganti password dari HP lain."
+   "start": 55.772,
+   "end": 67.092,
+   "text": "Sore itu antrean di ATM mengular, orang saling bertanya kabar lewat mulut, bukan grup chat. Anehnya, tetangga yang tidak pernah ngobrol jadi ngobrol. Internet mati memang bikin susah, tapi juga mengingatkan kita masih bisa hidup tanpa layar sebentar."
   },
   {
    "i": 7,
-   "start": 60.68,
-   "end": 66.14,
-   "text": "Yang berbahaya bukan flashdisknya, tapi penasaran kita. Kalau kamu yang nemu besok pagi, kamu colok atau buang?"
+   "start": 67.172,
+   "end": 70.082,
+   "text": "Kalau besok internet mati beneran, kamu kuat berapa jam?"
   }
  ]
 }

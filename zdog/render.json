@@ -1,37 +1,16 @@
 {
  "audio": "zdog/assets/audio-final.m4a",
  "chunks": 16,
- "duration": 66.49,
+ "duration": 70.43,
  "fps": 30,
- "output": "kombinasi-25d-zdog-flashdisk-storytelling-zoom-smooth.mp4",
- "releaseNotes": "Preview Tech storytelling uji riset: hati hati flashdisk nemu di jalan!! Hook Jangan colok flashdisk ini! bersamaan cover. Revisi zoom smooth (Bee: Mana zoom in out nya): zoom in-out kembali terasa tapi smooth — satu gerakan utuh per adegan 2.5D bergantian push-in/pull-out, amplitudo 7-17% skala mengikuti durasi adegan, kecepatan puncak maks +-6%/detik, easing trapesium, tanpa snap/pumping/shake. Cover zoom masuk halus 6,5%, Zdog zoom masuk pelan +9,2% sepanjang segmen twist. Lokasi banyak tempat, script/voice/cover/hook/timing/caption sama seperti zdog-23. 1080x1920, 30fps, yuv420p, 66,5 detik. Preview saja, belum bank/upload/jadwal. #tahukahkamu #keamananhp #flashdisk #teknologi #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
- "releaseTitle": "Tech kombinasi 2.5D + Zdog flashdisk storytelling zoom smooth preview",
+ "output": "kombinasi-25d-zdog-internet-mati-storytelling.mp4",
+ "releaseNotes": "Episode 1 dari 9 storytelling untuk upload: Apa jadinya kalau internet Indonesia mati 1 hari? Hook narasi 0,12 detik bersamaan cover INTERNET MATI 1 HARI?! badge QRIS IKUT MATI!. Kombinasi 2.5D (kamar pagi, depan rumah satpam, warung QRIS, kasir dompet, jalan ojol, halte, kantor, kubikel bank, dapur radio, jalan malam, meja rumah, teras menara, ATM sore, halaman tetangga, taman, halaman penutup) + Zdog menara sinyal/router terurai gelombang putus di beat mekanisme. Kamera zoom in-out smooth satu gerakan per adegan bergantian push-in/pull-out 7-16%, puncak maks +-6%/detik, cover zoom +6,5%, Zdog zoom pelan +9,2%. Voice 2 speed 118 hook 122, backsound bawah vokal, caption besar per frasa. 1080x1920, 30fps, yuv420p, 70,4 detik. Belum diupload/dijadwalkan oleh tugas produksi ini. #tahukahkamu #internet #teknologi #faktaunik #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
+ "releaseTitle": "Tech kombinasi 2.5D + Zdog internet mati 1 hari storytelling",
  "segments": [
-  {
-   "from": 0,
-   "to": 718,
-   "type": "film25d",
-   "weight": 40
-  },
-  {
-   "from": 719,
-   "script": "zdog/zdog-flashdisk.js",
-   "to": 1094,
-   "type": "zdog",
-   "weight": 1
-  },
-  {
-   "from": 1095,
-   "to": 1994,
-   "type": "film25d",
-   "weight": 40
-  }
+  {"from": 0, "to": 887, "type": "film25d", "weight": 40},
+  {"from": 888, "script": "zdog/zdog-internet.js", "to": 1222, "type": "zdog", "weight": 1},
+  {"from": 1223, "to": 2112, "type": "film25d", "weight": 40}
  ],
- "totalFrames": 1995,
- "cover": {
-  "asset": "zdog/assets/cover.jpg",
-  "from": 0,
-  "holdTo": 14,
-  "to": 26
- }
+ "totalFrames": 2113,
+ "cover": {"asset": "zdog/assets/cover.jpg", "from": 0, "holdTo": 14, "to": 26}
 }

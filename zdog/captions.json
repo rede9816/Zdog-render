@@ -1,45 +1,45 @@
 {
- "duration": 15.324,
+ "duration": 14.57,
  "segments": [
   {
    "i": 1,
    "start": 0.15,
-   "end": 3.351,
-   "text": "Baru buka aplikasi, kipasnya kayak pesawat mau lepas landas.",
-   "label": "KIPAS KAYAK PESAWAT?",
-   "caption": "Baru buka aplikasi,\nkipasnya berisik"
+   "end": 3.501,
+   "text": "LED murah sebulan sudah mati, padahal jarang chip-nya yang rusak.",
+   "label": "LAMPU CEPAT MATI?",
+   "caption": "Sebulan sudah mati,\njarang chip-nya rusak"
   },
   {
    "i": 2,
-   "start": 3.431,
-   "end": 5.936,
-   "text": "Heat pipe membawa panas prosesor ke sirip heatsink.",
-   "label": "HEAT PIPE",
-   "caption": "Panas prosesor\nke sirip heatsink"
+   "start": 3.581,
+   "end": 6.654,
+   "text": "Di dalamnya ada driver pengatur arus, di yang murah ini dipangkas.",
+   "label": "DRIVER DIPANGKAS",
+   "caption": "Driver pengatur arus,\nini yang dipangkas"
   },
   {
    "i": 3,
-   "start": 6.016,
-   "end": 8.685,
-   "text": "Kipas membuangnya keluar. Makin panas, makin kencang.",
-   "label": "KIPAS MEMBUANG PANAS",
-   "caption": "Makin panas,\nmakin kencang"
+   "start": 6.734,
+   "end": 9.538,
+   "text": "Arus naik-turun, panas terjebak, driver menyerah duluan.",
+   "label": "PANAS TERJEBAK",
+   "caption": "Arus naik-turun,\ndriver menyerah"
   },
   {
    "i": 4,
-   "start": 8.765,
-   "end": 11.777,
-   "text": "Debu menyumbat sirip, panas terjebak, kipas kerja rodi.",
-   "label": "DEBU MENYUMBAT",
-   "caption": "Panas terjebak,\nkipas kerja rodi"
+   "start": 9.618,
+   "end": 12.054,
+   "text": "Akhirnya beli lagi, beli lagi, murahnya cuma di awal.",
+   "label": "BELI LAGI, BELI LAGI",
+   "caption": "Murahnya\ncuma di awal"
   },
   {
    "i": 5,
-   "start": 11.857,
-   "end": 15.024,
-   "text": "Bersihkan ventilasi, jangan di kasur. Punyamu berisik juga?",
-   "label": "BERSIHKAN VENTILASI",
-   "caption": "Jangan di kasur,\npunyamu berisik?"
+   "start": 12.134,
+   "end": 14.27,
+   "text": "Pilih garansi yang jelas, lampumu awet berapa lama?",
+   "label": "PILIH GARANSI JELAS",
+   "caption": "Lampumu awet\nberapa lama?"
   }
  ]
 }

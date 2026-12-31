@@ -1,50 +1,77 @@
 {
- "duration": 17.929,
+ "duration": 66.877,
  "segments": [
   {
    "i": 1,
-   "start": 8.477,
-   "end": 11.501,
-   "label": "TELEPON, SMS, TUNAI HIDUP",
-   "caption": "Yang tersisa cuma telepon,\nSMS, dan uang tunai"
+   "start": 20.85,
+   "end": 24.7,
+   "label": "DILATIH DI LAB",
+   "caption": "Di riset lab, AI dilatih dari\nribuan bunyi ketikan"
+  },
+  {
+   "i": 2,
+   "start": 24.7,
+   "end": 28.43,
+   "label": "HAFAL POLA BUNYI",
+   "caption": "Lama-lama hafal polanya,\ncukup dengar rekamanmu"
+  },
+  {
+   "i": 3,
+   "start": 28.43,
+   "end": 31.8,
+   "label": "TEBAK SATU-SATU",
+   "caption": "Dia menebak tombolnya\nsatu per satu"
+  },
+  {
+   "i": 4,
+   "start": 31.8,
+   "end": 33.25,
+   "label": "MIKROFON DEKAT!",
+   "caption": "Kondisi lab, mikrofon dekat,\ntebakannya sangat akurat"
   }
  ],
  "narration": [
   {
    "i": 1,
-   "start": 0.07,
-   "end": 2.793,
-   "text": "Apa jadinya kalau internet Indonesia mati satu hari?"
+   "start": 0.12,
+   "end": 5.451,
+   "text": "Hati-hati suara ketikan keyboardmu. Password yang kamu ketik bisa kedengaran. Bukan dibaca orang, tapi didengar AI."
   },
   {
    "i": 2,
-   "start": 2.933,
-   "end": 5.647,
-   "text": "QRIS tidak jalan, ojek online hilang dari peta."
+   "start": 5.531,
+   "end": 15.757,
+   "text": "Ceritanya begini. Kemarin aku video call sambil login email. Tanganku mengetik password seperti biasa, bunyinya klik, klik, klik. Temanku bercanda, hati-hati, suaranya direkam. Aku ketawa. Ternyata candaan itu ada dasarnya."
   },
   {
    "i": 3,
-   "start": 5.787,
-   "end": 8.337,
-   "text": "Chat kerja nyangkut. Aplikasi bank ikut tersendat."
+   "start": 15.837,
+   "end": 33.249,
+   "text": "Setiap tombol keyboard bunyinya beda tipis. Tombol A tidak sama dengan tombol S, apalagi spasi dan enter. Di riset lab, AI dilatih dari ribuan bunyi ketikan yang sudah diketahui tombolnya. Lama-lama dia hafal pola bunyinya. Sesudah itu, cukup dengar rekaman ketikanmu, dia menebak tombolnya satu per satu. Dalam kondisi lab dengan mikrofon dekat, tebakannya bisa sangat akurat."
   },
   {
    "i": 4,
-   "start": 8.477,
-   "end": 11.361,
-   "text": "Yang tersisa cuma telepon, SMS, dan uang tunai."
+   "start": 33.329,
+   "end": 46.462,
+   "text": "Tapi tenang, ini bukan berarti semua ketikanmu pasti ketebak. Di dunia nyata ada suara kipas, suara jalan, keyboard yang beda-beda. Kondisinya jauh lebih berantakan. Yang berbahaya itu kalau mikrofonnya dekat dan suasananya sepi, misalnya video call terbuka di ruangan sunyi."
   },
   {
    "i": 5,
-   "start": 11.501,
-   "end": 14.148,
-   "text": "Simpan uang kecil dan alamat penting di luar HP."
+   "start": 46.542,
+   "end": 54.642,
+   "text": "Makanya sekarang aku tidak ketik password saat video call. Aku pakai pengelola password, tinggal tempel. Verifikasi dua langkah juga kunyalakan, jadi password bocor pun belum cukup."
   },
   {
    "i": 6,
-   "start": 14.288,
-   "end": 17.379,
-   "text": "Kamu kuat berapa jam? Besok pagi sinyal kosong, kamu panik tidak?"
+   "start": 54.722,
+   "end": 64.038,
+   "text": "Sejak hari itu aku juga lebih hati-hati di kafe. Duduk membelakangi dinding, layar tidak menghadap orang. Hal kecil, tapi password itu kunci rumah digitalmu. Sekali bocor, yang masuk bukan cuma ke email."
+  },
+  {
+   "i": 7,
+   "start": 64.118,
+   "end": 66.527,
+   "text": "Kamu masih berani ketik password sambil direkam?"
   }
  ]
 }

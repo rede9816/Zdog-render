@@ -1,4 +1,4 @@
-audio-fb18.m4a zdog/assets/audio-final.m4a
-cover-fb18.jpg zdog/assets/cover.jpg
-film-fb18.tar.gz build-assets/film25d.tar.gz
-font-fb18.ttf zdog/assets/Poppins-Bold.ttf
+audio-suara.m4a zdog/assets/audio-final.m4a
+cover-suara.jpg zdog/assets/cover.jpg
+film-suara.tar.gz build-assets/film25d.tar.gz
+font-suara.ttf zdog/assets/Poppins-Bold.ttf

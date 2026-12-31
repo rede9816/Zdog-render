@@ -1,4 +1,4 @@
-// Zdog keyboard terurai — segmen tengah suara-ketikan. Frame global 626..999.
+// Zdog keyboard terurai — segmen tengah suara-ketikan FB 18 dtk. Frame global 121..269.
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const W = 1080, H = 1920, FPS = 30;
@@ -103,9 +103,9 @@ const ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 const easeOutBack = v => { v = clamp01(v); const c = 1.35; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
 const easeInOut = v => { v = clamp01(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
 const segAt = t => SEGS.find(s => t >= s.start && t < s.end + 0.12) || SEGS[SEGS.length - 1];
-const ACTIVE = { 1: 'gelombang', 2: 'pcb', 3: 'keycaps', 4: 'switch' };
+const ACTIVE = { 1: 'pcb', 2: 'keycaps' };
 const ORDER = ['gelombang', 'keycaps', 'switch', 'pcb', 'casing', 'meja'];
-const T_IN = 626 / 30, T_OUT = 1000 / 30, T_EXP = SEGS[0].start + 0.35, T_RE = 32.5;
+const T_IN = 121 / 30, T_OUT = 270 / 30, T_EXP = SEGS[0].start + 0.35, T_RE = 8.15;
 function partExplode(t, name) {
   const idx = ORDER.indexOf(name);
   if (idx < 0) return ease((t - T_EXP) / 0.95) * (1 - ease((t - T_RE) / 0.72));
@@ -254,7 +254,7 @@ if (opt('--at') !== null) {
   console.log('frame', t, '->', out);
 } else if (opt('--frames')) {
   const dir = opt('--frames'); fs.mkdirSync(dir, { recursive: true });
-  const from = parseInt(opt('--from') || '626'), to = parseInt(opt('--to') || '999');
+  const from = parseInt(opt('--from') || '121'), to = parseInt(opt('--to') || '269');
   const format = opt('--format') || 'jpg', quality = parseInt(opt('--quality') || '95', 10);
   const ext = format === 'png' ? '.png' : '.jpg';
   for (let f = from; f <= to; f++) {

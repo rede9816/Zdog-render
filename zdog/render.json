@@ -1,37 +1,37 @@
 {
  "audio": "zdog/assets/audio-final.m4a",
- "chunks": 16,
- "duration": 66.877,
- "fps": 30,
- "output": "kombinasi-25d-zdog-suara-ketikan-storytelling.mp4",
- "releaseNotes": "Episode 2/9 storytelling YouTube Tech saja (produksi+verifikasi, belum diupload/dijadwalkan, IG/FB tidak untuk versi panjang ini): hati hati suara ketikan keyboard!! Hook narasi 0,12 detik bersamaan cover SUARA KETIKAN BISA DITEBAK?! badge PASSWORD BOCOR!, hook layar PASSWORDMU KEDENGARAN!. Kombinasi 2.5D tempat berpindah tiap beat (meja video call, ruang tamu, kantor login, meja keyboard, teras kafe, perpustakaan, lab server, lab tombol, jalan ramai, warung kipas, gudang berantakan, kamar sunyi, meja pengelola sandi, kubikel 2FA, teras rumah, kafe, pintu rumah, halaman penutup) + Zdog keyboard terurai (gelombang suara jadi huruf, keycaps, switch, PCB, casing) label pill + subtitle frameless. Akurasi: klaim riset lab kondisi tertentu mikrofon dekat/ruangan sepi, bukan kepastian semua situasi. Kamera zoom in-out smooth satu gerakan per adegan bergantian push-in/pull-out 7-17%, puncak maks +-6%/detik, cover zoom +6,5%, Zdog zoom pelan +9,1%. Voice 2 speed 118 hook 122, backsound bawah vokal, caption besar per frasa. 1080x1920, 30fps, yuv420p, 66,9 detik. #tahukahkamu #keamananhp #password #ai #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
- "releaseTitle": "Tech kombinasi 2.5D + Zdog suara ketikan keyboard storytelling",
- "segments": [
-  {
-   "from": 0,
-   "to": 625,
-   "type": "film25d",
-   "weight": 40
-  },
-  {
-   "from": 626,
-   "script": "zdog/zdog-keyboard.js",
-   "to": 999,
-   "type": "zdog",
-   "weight": 1
-  },
-  {
-   "from": 1000,
-   "to": 2006,
-   "type": "film25d",
-   "weight": 40
-  }
- ],
- "totalFrames": 2007,
+ "chunks": 12,
  "cover": {
   "asset": "zdog/assets/cover.jpg",
   "from": 0,
   "holdTo": 14,
   "to": 26
- }
+ },
+ "duration": 18.23,
+ "fps": 30,
+ "output": "kombinasi-25d-zdog-suara-ketikan-fb18.mp4",
+ "releaseNotes": "Versi FB 18 detik episode 2 (hanya FB Tahukah Kamu, IG tidak ikut, belum diupload/dijadwalkan): hati hati suara ketikan keyboard!! Hook narasi 0,14 detik bersamaan cover SUARA KETIKAN BISA DITEBAK?! badge PASSWORD BOCOR! (cover sama versi YT, zoom +6,5%), hook layar PASSWORDMU KEDENGARAN!. Kombinasi 2.5D tempat pindah tiap beat (meja video call, lab tombol, kamar sunyi mikrofon dekat, kantor video call, kubikel 2FA, halaman penutup) + Zdog keyboard terurai label pill + subtitle frameless. Akurasi: klaim riset lab kondisi tertentu mikrofon dekat, bukan kepastian semua situasi. Kamera zoom in-out smooth satu gerakan per adegan bergantian push-in/pull-out 7-17%, puncak maks +-6%/detik, Zdog zoom pelan +9%. Voice 2 speed 118 hook 122, backsound bawah vokal, caption besar per frasa. 1080x1920, 30fps, yuv420p, 18,2 detik. Caption FB: Suara ketikan bisa ditebak AI dalam kondisi lab. Follow buat tips keamanan tiap hari, simpan biar ingat. #tahukahkamu #keamananhp #password #ai #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
+ "releaseTitle": "Tech kombinasi 2.5D + Zdog suara ketikan FB 18 detik",
+ "segments": [
+  {
+   "from": 0,
+   "to": 120,
+   "type": "film25d",
+   "weight": 40
+  },
+  {
+   "from": 121,
+   "script": "zdog/zdog-keyboard.js",
+   "to": 269,
+   "type": "zdog",
+   "weight": 1
+  },
+  {
+   "from": 270,
+   "to": 547,
+   "type": "film25d",
+   "weight": 40
+  }
+ ],
+ "totalFrames": 548
 }

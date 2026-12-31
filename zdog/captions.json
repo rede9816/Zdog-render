@@ -1,77 +1,57 @@
 {
- "duration": 66.877,
+ "duration": 18.234,
  "segments": [
   {
    "i": 1,
-   "start": 20.85,
-   "end": 24.7,
+   "start": 4.019,
+   "end": 7.155,
    "label": "DILATIH DI LAB",
    "caption": "Di riset lab, AI dilatih dari\nribuan bunyi ketikan"
   },
   {
    "i": 2,
-   "start": 24.7,
-   "end": 28.43,
-   "label": "HAFAL POLA BUNYI",
-   "caption": "Lama-lama hafal polanya,\ncukup dengar rekamanmu"
-  },
-  {
-   "i": 3,
-   "start": 28.43,
-   "end": 31.8,
+   "start": 7.155,
+   "end": 9.005,
    "label": "TEBAK SATU-SATU",
-   "caption": "Dia menebak tombolnya\nsatu per satu"
-  },
-  {
-   "i": 4,
-   "start": 31.8,
-   "end": 33.25,
-   "label": "MIKROFON DEKAT!",
-   "caption": "Kondisi lab, mikrofon dekat,\ntebakannya sangat akurat"
+   "caption": "Lalu menebak tombolnya\nsatu per satu"
   }
  ],
  "narration": [
   {
    "i": 1,
-   "start": 0.12,
-   "end": 5.451,
-   "text": "Hati-hati suara ketikan keyboardmu. Password yang kamu ketik bisa kedengaran. Bukan dibaca orang, tapi didengar AI."
+   "start": 0.07,
+   "end": 1.973,
+   "text": "Hati-hati suara ketikan keyboardmu!"
   },
   {
    "i": 2,
-   "start": 5.531,
-   "end": 15.757,
-   "text": "Ceritanya begini. Kemarin aku video call sambil login email. Tanganku mengetik password seperti biasa, bunyinya klik, klik, klik. Temanku bercanda, hati-hati, suaranya direkam. Aku ketawa. Ternyata candaan itu ada dasarnya."
+   "start": 2.113,
+   "end": 3.879,
+   "text": "Tiap tombol bunyinya beda tipis."
   },
   {
    "i": 3,
-   "start": 15.837,
-   "end": 33.249,
-   "text": "Setiap tombol keyboard bunyinya beda tipis. Tombol A tidak sama dengan tombol S, apalagi spasi dan enter. Di riset lab, AI dilatih dari ribuan bunyi ketikan yang sudah diketahui tombolnya. Lama-lama dia hafal pola bunyinya. Sesudah itu, cukup dengar rekaman ketikanmu, dia menebak tombolnya satu per satu. Dalam kondisi lab dengan mikrofon dekat, tebakannya bisa sangat akurat."
+   "start": 4.019,
+   "end": 8.865,
+   "text": "Di riset lab, AI dilatih dari ribuan bunyi ketikan, lalu menebak tombolnya satu per satu."
   },
   {
    "i": 4,
-   "start": 33.329,
-   "end": 46.462,
-   "text": "Tapi tenang, ini bukan berarti semua ketikanmu pasti ketebak. Di dunia nyata ada suara kipas, suara jalan, keyboard yang beda-beda. Kondisinya jauh lebih berantakan. Yang berbahaya itu kalau mikrofonnya dekat dan suasananya sepi, misalnya video call terbuka di ruangan sunyi."
+   "start": 9.005,
+   "end": 11.438,
+   "text": "Mikrofon dekat, tebakan bisa sangat akurat."
   },
   {
    "i": 5,
-   "start": 46.542,
-   "end": 54.642,
-   "text": "Makanya sekarang aku tidak ketik password saat video call. Aku pakai pengelola password, tinggal tempel. Verifikasi dua langkah juga kunyalakan, jadi password bocor pun belum cukup."
+   "start": 11.578,
+   "end": 15.948,
+   "text": "Jangan ketik password saat video call. Pakai pengelola password dan verifikasi dua langkah."
   },
   {
    "i": 6,
-   "start": 54.722,
-   "end": 64.038,
-   "text": "Sejak hari itu aku juga lebih hati-hati di kafe. Duduk membelakangi dinding, layar tidak menghadap orang. Hal kecil, tapi password itu kunci rumah digitalmu. Sekali bocor, yang masuk bukan cuma ke email."
-  },
-  {
-   "i": 7,
-   "start": 64.118,
-   "end": 66.527,
-   "text": "Kamu masih berani ketik password sambil direkam?"
+   "start": 16.088,
+   "end": 17.684,
+   "text": "Masih berani ketik sambil direkam?"
   }
  ]
 }

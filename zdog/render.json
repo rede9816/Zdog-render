@@ -1,37 +1,37 @@
 {
  "audio": "zdog/assets/audio-final.m4a",
- "chunks": 12,
+ "chunks": 16,
  "cover": {
   "asset": "zdog/assets/cover.jpg",
   "from": 0,
   "holdTo": 14,
   "to": 26
  },
- "duration": 18.23,
+ "duration": 67.51,
  "fps": 30,
- "output": "kombinasi-25d-zdog-suara-ketikan-fb18.mp4",
- "releaseNotes": "Versi FB 18 detik episode 2 (hanya FB Tahukah Kamu, IG tidak ikut, belum diupload/dijadwalkan): hati hati suara ketikan keyboard!! Hook narasi 0,14 detik bersamaan cover SUARA KETIKAN BISA DITEBAK?! badge PASSWORD BOCOR! (cover sama versi YT, zoom +6,5%), hook layar PASSWORDMU KEDENGARAN!. Kombinasi 2.5D tempat pindah tiap beat (meja video call, lab tombol, kamar sunyi mikrofon dekat, kantor video call, kubikel 2FA, halaman penutup) + Zdog keyboard terurai label pill + subtitle frameless. Akurasi: klaim riset lab kondisi tertentu mikrofon dekat, bukan kepastian semua situasi. Kamera zoom in-out smooth satu gerakan per adegan bergantian push-in/pull-out 7-17%, puncak maks +-6%/detik, Zdog zoom pelan +9%. Voice 2 speed 118 hook 122, backsound bawah vokal, caption besar per frasa. 1080x1920, 30fps, yuv420p, 18,2 detik. Caption FB: Suara ketikan bisa ditebak AI dalam kondisi lab. Follow buat tips keamanan tiap hari, simpan biar ingat. #tahukahkamu #keamananhp #password #ai #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
- "releaseTitle": "Tech kombinasi 2.5D + Zdog suara ketikan FB 18 detik",
+ "output": "kombinasi-25d-zdog-tracker-tas-storytelling.mp4",
+ "releaseNotes": "Episode 3/9 storytelling YouTube Tech saja (produksi+verifikasi, belum diupload/dijadwalkan, IG/FB tidak untuk versi panjang ini): hati hati tracker kecil di tas!! Hook narasi 0,18 detik bersamaan cover TRACKER KECIL DI TASMU?! badge LOKASIMU TERLIHAT!, hook layar KAMU DILACAK!. Kombinasi 2.5D tempat berpindah tiap beat (meja malam, jalan motor, teras rumah, gudang bongkar tas, warung, lab, kantor, perpustakaan, meja rumah, ruang tamu, pos polisi, pintu rumah, kamar malam, parkiran kafe, meja cek, halaman penutup) + Zdog tracker koin terurai (gelombang Bluetooth, pin lokasi, casing, chip+antena, baterai koin, tas) label pill + subtitle frameless. Kamera zoom in-out smooth satu gerakan per adegan bergantian push-in/pull-out 7-16%, puncak maks +-6%/detik, cover zoom +6,5%, Zdog zoom pelan +9,1%. Voice 2 speed 118 hook 122, backsound bawah vokal, caption besar per frasa. 1080x1920, 30fps, yuv420p, 67,5 detik. #tahukahkamu #keamananhp #tracker #teknologi #shorts. BGM: Cipher - Kevin MacLeod (incompetech.com), CC-BY 4.0. Zdog: metafizzy/zdog, MIT.",
+ "releaseTitle": "Tech kombinasi 2.5D + Zdog tracker kecil di tas storytelling",
  "segments": [
   {
    "from": 0,
-   "to": 120,
+   "to": 661,
    "type": "film25d",
    "weight": 40
   },
   {
-   "from": 121,
-   "script": "zdog/zdog-keyboard.js",
-   "to": 269,
+   "from": 662,
+   "script": "zdog/zdog-tracker.js",
+   "to": 965,
    "type": "zdog",
    "weight": 1
   },
   {
-   "from": 270,
-   "to": 547,
+   "from": 966,
+   "to": 2025,
    "type": "film25d",
    "weight": 40
   }
  ],
- "totalFrames": 548
+ "totalFrames": 2026
 }

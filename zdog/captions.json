@@ -1,57 +1,77 @@
 {
- "duration": 18.234,
+ "duration": 67.513,
  "segments": [
   {
    "i": 1,
-   "start": 4.019,
-   "end": 7.155,
-   "label": "DILATIH DI LAB",
-   "caption": "Di riset lab, AI dilatih dari\nribuan bunyi ketikan"
+   "start": 22.071,
+   "end": 23.398,
+   "label": "TANPA INTERNET SENDIRI",
+   "caption": "Dia tidak punya\ninternet sendiri"
   },
   {
    "i": 2,
-   "start": 7.155,
-   "end": 9.005,
-   "label": "TEBAK SATU-SATU",
-   "caption": "Lalu menebak tombolnya\nsatu per satu"
+   "start": 23.398,
+   "end": 26.07,
+   "label": "NUMPANG HP ORANG",
+   "caption": "Caranya licik: menumpang\nHP orang di sekitarmu"
+  },
+  {
+   "i": 3,
+   "start": 26.07,
+   "end": 29.269,
+   "label": "LOKASI TERKIRIM DIAM-DIAM",
+   "caption": "Titik lokasimu dikirim\ndiam-diam ke pemiliknya"
+  },
+  {
+   "i": 4,
+   "start": 29.269,
+   "end": 32.19,
+   "label": "TEMPAT RAMAI = TERLIHAT",
+   "caption": "Di tempat ramai, dia selalu\ntahu kamu di mana"
   }
  ],
  "narration": [
   {
    "i": 1,
-   "start": 0.07,
-   "end": 1.973,
-   "text": "Hati-hati suara ketikan keyboardmu!"
+   "start": 0.12,
+   "end": 5.546,
+   "text": "Hati-hati tracker kecil di tasmu. Benda sekecil koin ini bisa melaporkan lokasimu ke orang lain, tanpa kamu sadari."
   },
   {
    "i": 2,
-   "start": 2.113,
-   "end": 3.879,
-   "text": "Tiap tombol bunyinya beda tipis."
+   "start": 5.626,
+   "end": 18.981,
+   "text": "Bayangin kamu pulang naik motor, mampir beli kopi, lalu sampai rumah. Di tengah jalan HP-mu bunyi: ada pelacak asing yang ikut bergerak bersamamu. Awalnya kamu kira notifikasi error. Kamu cek tas, kantong jaket, bawah jok motor. Ternyata ada benda kecil nyelip, entah sejak kapan."
   },
   {
    "i": 3,
-   "start": 4.019,
-   "end": 8.865,
-   "text": "Di riset lab, AI dilatih dari ribuan bunyi ketikan, lalu menebak tombolnya satu per satu."
+   "start": 19.061,
+   "end": 32.19,
+   "text": "Yang bikin ngeri, pelacak Bluetooth seperti ini tidak butuh kartu SIM. Dia tidak punya internet sendiri. Caranya licik: dia menumpang HP orang-orang di sekitarmu. Setiap ada HP lewat, titik lokasimu dikirim diam-diam ke pemiliknya. Jadi selama kamu di tempat ramai, dia selalu tahu kamu di mana."
   },
   {
    "i": 4,
-   "start": 9.005,
-   "end": 11.438,
-   "text": "Mikrofon dekat, tebakan bisa sangat akurat."
+   "start": 32.27,
+   "end": 43.052,
+   "text": "Untungnya HP sekarang tidak diam saja. Kalau ada pelacak asing yang terus mengikuti, HP memberi peringatan dan bisa membunyikan pelacaknya biar ketemu. Itu sebabnya peringatan tadi muncul. Bukan error. Itu HP-mu sedang melindungimu."
   },
   {
    "i": 5,
-   "start": 11.578,
-   "end": 15.948,
-   "text": "Jangan ketik password saat video call. Pakai pengelola password dan verifikasi dua langkah."
+   "start": 43.132,
+   "end": 53.717,
+   "text": "Kalau peringatan itu muncul, jangan diabaikan. Cari bunyinya, amankan bendanya, foto dulu sebelum dibuang. Kalau kamu merasa terancam, laporkan ke polisi. Jangan pulang ke alamat yang tidak mau kamu bocorkan sebelum bendanya ketemu."
   },
   {
    "i": 6,
-   "start": 16.088,
-   "end": 17.684,
-   "text": "Masih berani ketik sambil direkam?"
+   "start": 53.797,
+   "end": 64.47,
+   "text": "Malam itu aku tidur tidak nyenyak. Benda sekecil koin, tapi rasanya seperti ada mata yang mengikuti. Sejak itu, setiap masuk mobil atau buka tas, aku cek sebentar. Paranoid? Mungkin. Tapi lebih baik daripada diikuti diam-diam."
+  },
+  {
+   "i": 7,
+   "start": 64.55,
+   "end": 67.163,
+   "text": "Kamu pernah dapat peringatan pelacak asing di HP?"
   }
  ]
 }
